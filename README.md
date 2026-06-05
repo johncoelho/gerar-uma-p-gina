@@ -1,6 +1,6 @@
 # gerar-uma-p-gina
 
-Gerar uma página HTML que explique rapidamente minha arquitetura.
+Gerar uma página HTML que mostre a previsão do tempo para a cidade do usuário.
 
 ## Stack
 

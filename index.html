@@ -4,29 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050816" />
-  <meta name="description" content="Página estática que explica rapidamente a arquitetura do projeto em um visual tech-noir." />
-  <title>Gerar uma página | Arquitetura</title>
+  <meta name="description" content="Previsao do tempo da sua cidade em uma pagina statica, com visual tech-noir e carregamento rapido." />
+  <title>Clima Neon | Previsao da sua cidade</title>
   <style>
     :root{
       --bg-0:#02040a;
       --bg-1:#07111f;
-      --bg-2:#0c1729;
-      --glass: rgba(9, 18, 34, 0.62);
-      --glass-strong: rgba(11, 22, 40, 0.88);
-      --line: rgba(166, 209, 255, 0.14);
-      --line-strong: rgba(166, 209, 255, 0.24);
-      --text:#eef5ff;
-      --muted:#96a9c5;
-      --muted-2:#6f839f;
-      --accent:#6cf0ff;
-      --accent-2:#8b7cff;
-      --good:#53f0b1;
+      --bg-2:#0d182b;
+      --glass:rgba(10, 18, 34, 0.66);
+      --glass-strong:rgba(11, 20, 38, 0.9);
+      --line:rgba(173, 213, 255, 0.14);
+      --line-strong:rgba(173, 213, 255, 0.24);
+      --text:#eff6ff;
+      --muted:#98aac5;
+      --muted-2:#6c809d;
+      --accent:#67f1ff;
+      --accent-2:#8a7cff;
+      --accent-3:#53f0b1;
       --warn:#ffd166;
       --bad:#ff6b8b;
-      --shadow: 0 24px 90px rgba(0, 0, 0, .48);
-      --radius: 28px;
-      --radius-sm: 18px;
-      --max: 1180px;
+      --shadow:0 24px 90px rgba(0, 0, 0, .5);
+      --radius:28px;
+      --radius-sm:18px;
+      --max:1200px;
     }
 
     *{box-sizing:border-box}
@@ -37,10 +37,10 @@
       color:var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 18% 18%, rgba(108,240,255,.14), transparent 26%),
-        radial-gradient(circle at 82% 10%, rgba(139,124,255,.16), transparent 24%),
-        radial-gradient(circle at 55% 88%, rgba(83,240,177,.08), transparent 28%),
-        linear-gradient(180deg, var(--bg-0), var(--bg-1) 42%, #040812 100%);
+        radial-gradient(circle at 15% 18%, rgba(103, 241, 255, .15), transparent 24%),
+        radial-gradient(circle at 82% 10%, rgba(138, 124, 255, .16), transparent 22%),
+        radial-gradient(circle at 60% 90%, rgba(83, 240, 177, .08), transparent 26%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1) 44%, #040812 100%);
       overflow-x:hidden;
     }
 
@@ -52,9 +52,9 @@
       background:
         linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(circle at center, black 38%, transparent 100%);
-      opacity:.3;
+      background-size:56px 56px;
+      opacity:.28;
+      mask-image:radial-gradient(circle at center, black 36%, transparent 100%);
       z-index:0;
     }
 
@@ -65,7 +65,7 @@
       height:100%;
       pointer-events:none;
       z-index:0;
-      opacity:.72;
+      opacity:.7;
     }
 
     .app{
@@ -73,28 +73,28 @@
       z-index:1;
       width:min(var(--max), calc(100% - 32px));
       margin:0 auto;
-      padding:28px 0 44px;
+      padding:28px 0 40px;
     }
 
     .shell{
       position:relative;
       border:1px solid var(--line);
       border-radius:34px;
-      background: linear-gradient(180deg, rgba(12, 19, 34, .76), rgba(7, 12, 21, .48));
-      box-shadow: var(--shadow);
+      background:linear-gradient(180deg, rgba(11, 18, 34, .78), rgba(7, 12, 21, .52));
+      box-shadow:var(--shadow);
       overflow:hidden;
-      backdrop-filter: blur(18px);
+      backdrop-filter:blur(18px);
     }
 
     .shell::before{
       content:"";
       position:absolute;
       inset:0;
-      background:
-        radial-gradient(circle at top left, rgba(108,240,255,.12), transparent 26%),
-        radial-gradient(circle at top right, rgba(139,124,255,.12), transparent 28%),
-        linear-gradient(180deg, rgba(255,255,255,.04), transparent 20%);
       pointer-events:none;
+      background:
+        radial-gradient(circle at top left, rgba(103,241,255,.12), transparent 24%),
+        radial-gradient(circle at top right, rgba(138,124,255,.12), transparent 26%),
+        linear-gradient(180deg, rgba(255,255,255,.05), transparent 18%);
     }
 
     header{
@@ -103,8 +103,8 @@
       align-items:center;
       justify-content:space-between;
       gap:16px;
-      padding:22px 24px 0;
       flex-wrap:wrap;
+      padding:22px 24px 0;
     }
 
     .brand{
@@ -115,33 +115,33 @@
     }
 
     .logo{
-      width:46px;
-      height:46px;
+      width:48px;
+      height:48px;
       border-radius:16px;
       display:grid;
       place-items:center;
-      color:#041019;
-      font-weight:800;
+      color:#06111a;
+      font-weight:900;
       letter-spacing:.08em;
       background:
-        radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), transparent 35%),
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.42), transparent 34%),
         linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 10px 30px rgba(108,240,255,.18);
+      box-shadow:0 10px 30px rgba(103, 241, 255, .18);
       flex:none;
     }
 
     .brand h1{
       margin:0;
       font-size:1rem;
-      letter-spacing:.18em;
+      letter-spacing:.2em;
       text-transform:uppercase;
     }
 
     .brand p{
-      margin:4px 0 0;
+      margin:5px 0 0;
       color:var(--muted);
       font-size:.92rem;
-      line-height:1.4;
+      line-height:1.45;
     }
 
     .chip-row{
@@ -157,23 +157,22 @@
       gap:8px;
       padding:10px 14px;
       border-radius:999px;
-      border:1px solid rgba(166,209,255,.18);
-      background:rgba(8,16,30,.54);
+      border:1px solid rgba(173,213,255,.18);
+      background:rgba(9, 16, 30, .54);
       color:var(--muted);
       font-size:.82rem;
       letter-spacing:.04em;
       text-transform:uppercase;
-      backdrop-filter: blur(10px);
+      backdrop-filter:blur(10px);
     }
 
     .chip strong{color:var(--text)}
 
     .hero{
-      position:relative;
       padding:26px 24px 20px;
       display:grid;
-      grid-template-columns: 1.12fr .88fr;
-      gap:22px;
+      grid-template-columns:1.08fr .92fr;
+      gap:20px;
       align-items:stretch;
     }
 
@@ -181,27 +180,26 @@
       position:relative;
       border:1px solid var(--line);
       border-radius:var(--radius);
-      background: linear-gradient(180deg, rgba(10,17,31,.66), rgba(7,12,20,.52));
+      background:linear-gradient(180deg, rgba(10,17,31,.68), rgba(7,12,20,.52));
       overflow:hidden;
-      backdrop-filter: blur(16px);
+      backdrop-filter:blur(16px);
     }
 
     .panel::after{
       content:"";
       position:absolute;
       inset:0;
-      background:
-        linear-gradient(135deg, rgba(108,240,255,.04), transparent 28%),
-        linear-gradient(315deg, rgba(139,124,255,.04), transparent 24%);
       pointer-events:none;
+      background:
+        linear-gradient(135deg, rgba(103,241,255,.04), transparent 28%),
+        linear-gradient(315deg, rgba(138,124,255,.04), transparent 24%);
     }
 
-    .hero-copy{
-      padding:30px;
+    .search-panel{
+      padding:28px;
       display:flex;
       flex-direction:column;
-      justify-content:space-between;
-      gap:22px;
+      gap:18px;
       min-height:100%;
     }
 
@@ -212,8 +210,8 @@
       width:max-content;
       padding:9px 14px;
       border-radius:999px;
-      border:1px solid rgba(108,240,255,.22);
-      background:rgba(8,17,31,.55);
+      border:1px solid rgba(103,241,255,.22);
+      background:rgba(8,17,31,.56);
       color:var(--accent);
       text-transform:uppercase;
       letter-spacing:.18em;
@@ -225,31 +223,54 @@
       width:8px;
       height:8px;
       border-radius:50%;
-      background:var(--good);
+      background:var(--accent-3);
       box-shadow:0 0 16px rgba(83,240,177,.8);
     }
 
-    .hero-copy h2{
+    .search-panel h2{
       margin:0;
-      font-size:clamp(2.2rem, 5vw, 4.8rem);
-      line-height:.95;
-      letter-spacing:-.05em;
+      font-size:clamp(2.1rem, 5vw, 4.7rem);
+      line-height:.94;
+      letter-spacing:-.06em;
       max-width:12ch;
     }
 
-    .hero-copy p{
+    .search-panel p{
       margin:0;
-      max-width:62ch;
+      max-width:60ch;
       color:var(--muted);
-      font-size:1.02rem;
+      font-size:1.01rem;
       line-height:1.7;
     }
 
-    .cta-row{
-      display:flex;
+    .search-form{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) auto auto;
       gap:12px;
-      flex-wrap:wrap;
       align-items:center;
+    }
+
+    .field{
+      position:relative;
+    }
+
+    .field input{
+      width:100%;
+      border:1px solid rgba(173,213,255,.18);
+      border-radius:16px;
+      background:rgba(7,14,26,.7);
+      color:var(--text);
+      padding:15px 16px;
+      font:inherit;
+      font-size:1rem;
+      outline:none;
+      transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .field input::placeholder{color:var(--muted-2)}
+    .field input:focus{
+      border-color:rgba(103,241,255,.38);
+      box-shadow:0 0 0 4px rgba(103,241,255,.08);
     }
 
     .btn{
@@ -258,31 +279,60 @@
       cursor:pointer;
       color:var(--text);
       border-radius:14px;
-      padding:13px 16px;
+      padding:14px 16px;
       font:inherit;
       font-weight:700;
       letter-spacing:.01em;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+      white-space:nowrap;
     }
 
     .btn:hover{transform:translateY(-1px)}
     .btn:active{transform:translateY(0)}
+
     .btn-primary{
-      background:linear-gradient(135deg, rgba(108,240,255,.95), rgba(139,124,255,.92));
+      background:linear-gradient(135deg, rgba(103,241,255,.95), rgba(138,124,255,.92));
       color:#05111a;
-      box-shadow:0 12px 30px rgba(108,240,255,.18);
+      box-shadow:0 12px 30px rgba(103,241,255,.18);
     }
 
     .btn-secondary{
-      border:1px solid rgba(166,209,255,.18);
-      background:rgba(9,16,29,.68);
+      border:1px solid rgba(173,213,255,.18);
+      background:rgba(9,16,29,.72);
       color:var(--text);
     }
 
     .btn-ghost{
-      border:1px solid rgba(166,209,255,.14);
+      border:1px solid rgba(173,213,255,.14);
       background:transparent;
       color:var(--muted);
+    }
+
+    .btn:disabled{
+      cursor:not-allowed;
+      opacity:.65;
+      transform:none;
+    }
+
+    .mini-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .mini-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 11px;
+      border-radius:999px;
+      border:1px solid rgba(173,213,255,.14);
+      background:rgba(7,14,26,.56);
+      color:var(--muted);
+      font-size:.77rem;
+      text-transform:uppercase;
+      letter-spacing:.13em;
     }
 
     .hero-side{
@@ -291,186 +341,282 @@
       align-content:start;
     }
 
-    .map-card{
-      padding:20px;
+    .current-card{
+      padding:22px;
+      display:grid;
+      gap:18px;
     }
 
-    .map-title{
+    .current-top{
       display:flex;
       justify-content:space-between;
       gap:12px;
       align-items:flex-start;
-      margin-bottom:16px;
     }
 
-    .map-title h3,
+    .current-top h3,
     .section-head h3{
       margin:0;
-      font-size:1.05rem;
+      font-size:1.04rem;
       letter-spacing:.08em;
       text-transform:uppercase;
     }
 
-    .map-title span,
+    .current-top span,
     .section-head span{
       color:var(--muted-2);
       font-size:.82rem;
     }
 
-    .flow{
+    .weather-main{
       display:grid;
+      grid-template-columns:auto 1fr;
+      gap:18px;
+      align-items:center;
+    }
+
+    .weather-icon{
+      width:92px;
+      height:92px;
+      border-radius:28px;
+      display:grid;
+      place-items:center;
+      font-size:2.35rem;
+      background:linear-gradient(135deg, rgba(103,241,255,.18), rgba(138,124,255,.18));
+      border:1px solid rgba(173,213,255,.16);
+      box-shadow:0 20px 42px rgba(103,241,255,.08);
+    }
+
+    .temp-wrap strong{
+      display:block;
+      font-size:clamp(2.8rem, 6vw, 4.8rem);
+      line-height:.92;
+      letter-spacing:-.06em;
+    }
+
+    .temp-wrap small{
+      display:block;
+      color:var(--muted);
+      margin-top:6px;
+      line-height:1.5;
+    }
+
+    .meta-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
       gap:12px;
     }
 
-    .node{
-      display:grid;
-      grid-template-columns: 42px 1fr auto;
-      gap:12px;
-      align-items:center;
+    .meta-item{
       padding:14px 15px;
       border-radius:18px;
-      border:1px solid rgba(166,209,255,.12);
+      border:1px solid rgba(173,213,255,.12);
       background:rgba(7,14,26,.56);
     }
 
-    .node-icon{
-      width:42px;
-      height:42px;
-      border-radius:14px;
-      display:grid;
-      place-items:center;
-      font-weight:800;
-      color:#06111a;
-      background:linear-gradient(135deg, rgba(108,240,255,.95), rgba(139,124,255,.9));
-      box-shadow:0 10px 24px rgba(108,240,255,.12);
-      flex:none;
-    }
-
-    .node strong{
+    .meta-item span{
       display:block;
-      font-size:.98rem;
-      margin-bottom:3px;
-    }
-
-    .node small{
-      color:var(--muted);
-      line-height:1.45;
-      display:block;
-    }
-
-    .pill{
-      white-space:nowrap;
+      color:var(--muted-2);
       font-size:.76rem;
+      letter-spacing:.12em;
       text-transform:uppercase;
-      letter-spacing:.14em;
-      color:var(--accent);
-      border:1px solid rgba(108,240,255,.16);
-      background:rgba(108,240,255,.06);
+      margin-bottom:6px;
+    }
+
+    .meta-item strong{
+      font-size:1.05rem;
+      letter-spacing:-.02em;
+    }
+
+    .state-panel{
+      padding:20px;
+    }
+
+    .state-line{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .state-line h3{
+      margin:0;
+      font-size:1rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .state-line p{
+      margin:4px 0 0;
+      color:var(--muted-2);
+      font-size:.82rem;
+    }
+
+    .status-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 11px;
       border-radius:999px;
-      padding:8px 10px;
+      border:1px solid rgba(173,213,255,.16);
+      background:rgba(8,16,30,.56);
+      color:var(--accent);
+      font-size:.76rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      white-space:nowrap;
     }
 
-    .pill.good{
-      color:var(--good);
-      border-color:rgba(83,240,177,.18);
-      background:rgba(83,240,177,.08);
+    .status-pill::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:currentColor;
+      box-shadow:0 0 12px currentColor;
     }
 
-    .pill.warn{
-      color:var(--warn);
-      border-color:rgba(255,209,102,.18);
-      background:rgba(255,209,102,.08);
+    .status-pill.good{color:var(--accent-3);border-color:rgba(83,240,177,.18);background:rgba(83,240,177,.08)}
+    .status-pill.warn{color:var(--warn);border-color:rgba(255,209,102,.18);background:rgba(255,209,102,.08)}
+    .status-pill.bad{color:var(--bad);border-color:rgba(255,107,139,.18);background:rgba(255,107,139,.08)}
+
+    .loading-shell{
+      display:grid;
+      gap:12px;
+      padding:4px 0 0;
     }
 
-    .pill.bad{
-      color:var(--bad);
-      border-color:rgba(255,107,139,.18);
-      background:rgba(255,107,139,.08);
+    .skeleton{
+      position:relative;
+      overflow:hidden;
+      border-radius:16px;
+      background:linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.08), rgba(255,255,255,.04));
+      background-size:200% 100%;
+      animation:shimmer 1.4s linear infinite;
+      border:1px solid rgba(173,213,255,.08);
     }
 
-    .section{
+    .sk-line{height:18px}
+    .sk-big{height:76px}
+    .sk-card{height:92px}
+
+    .forecast{
       padding:0 24px 24px;
     }
 
     .section-head{
       display:flex;
       justify-content:space-between;
-      align-items:end;
       gap:12px;
+      align-items:end;
       margin:0 0 14px;
     }
 
     .grid{
       display:grid;
       gap:16px;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns:repeat(5, minmax(0, 1fr));
     }
 
-    .feature{
-      padding:20px;
-      min-height:186px;
+    .forecast-card{
+      padding:18px 16px;
+      display:grid;
+      gap:12px;
+      min-height:188px;
     }
 
-    .feature .icon{
-      width:42px;
-      height:42px;
+    .forecast-card .day{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+    }
+
+    .forecast-card .day strong{
+      display:block;
+      font-size:1rem;
+      letter-spacing:.01em;
+    }
+
+    .forecast-card .day span{
+      color:var(--muted-2);
+      font-size:.8rem;
+    }
+
+    .forecast-icon{
+      width:44px;
+      height:44px;
       border-radius:14px;
       display:grid;
       place-items:center;
-      margin-bottom:14px;
-      background:rgba(108,240,255,.08);
-      border:1px solid rgba(108,240,255,.16);
+      font-size:1.1rem;
+      background:rgba(103,241,255,.08);
+      border:1px solid rgba(103,241,255,.16);
       color:var(--accent);
-      font-size:1rem;
+      flex:none;
     }
 
-    .feature h4{
-      margin:0 0 8px;
-      font-size:1.02rem;
-    }
-
-    .feature p{
-      margin:0;
+    .forecast-range{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
       color:var(--muted);
-      line-height:1.6;
-      font-size:.95rem;
+      font-size:.92rem;
     }
 
-    .stats{
+    .forecast-details{
       display:grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap:16px;
-      padding:0 24px 24px;
+      gap:8px;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.45;
     }
 
-    .stat{
-      padding:18px 20px;
+    .details{
+      padding:0 24px 24px;
+      display:grid;
+      gap:16px;
+      grid-template-columns:1.2fr .8fr;
+    }
+
+    .details-panel{
+      padding:20px;
+    }
+
+    .details-list{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .detail-row{
       display:flex;
       justify-content:space-between;
       gap:12px;
-      align-items:end;
+      align-items:center;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(173,213,255,.12);
+      background:rgba(7,14,26,.56);
     }
 
-    .stat strong{
-      display:block;
-      font-size:1.6rem;
-      letter-spacing:-.04em;
-      margin-bottom:4px;
-    }
-
-    .stat span{
+    .detail-row span{
       color:var(--muted);
-      font-size:.92rem;
-      line-height:1.5;
+      font-size:.9rem;
     }
 
-    .signal{
-      min-width:116px;
+    .detail-row strong{
+      font-size:.92rem;
       text-align:right;
-      color:var(--accent);
-      font-size:.8rem;
-      letter-spacing:.18em;
-      text-transform:uppercase;
+    }
+
+    .forecast-note{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:.95rem;
+      margin:12px 0 0;
     }
 
     .footerbar{
@@ -491,7 +637,7 @@
     .meta code{
       color:var(--text);
       background:rgba(255,255,255,.04);
-      border:1px solid rgba(166,209,255,.12);
+      border:1px solid rgba(173,213,255,.12);
       border-radius:8px;
       padding:2px 6px;
     }
@@ -509,50 +655,30 @@
 
     .toast{
       pointer-events:auto;
-      border:1px solid rgba(166,209,255,.18);
+      border:1px solid rgba(173,213,255,.18);
       border-radius:18px;
-      background:rgba(8,14,25,.9);
+      background:rgba(8,14,25,.92);
       box-shadow:var(--shadow);
-      backdrop-filter: blur(14px);
+      backdrop-filter:blur(14px);
       padding:14px 15px;
       display:grid;
       gap:6px;
-      animation: toast-in .28s ease both;
+      animation:toast-in .28s ease both;
     }
 
-    .toast strong{
-      font-size:.94rem;
-    }
-
+    .toast strong{font-size:.94rem}
     .toast p{
       margin:0;
       color:var(--muted);
       line-height:1.5;
       font-size:.88rem;
     }
-
     .toast.success{border-color:rgba(83,240,177,.24)}
-    .toast.success strong{color:var(--good)}
+    .toast.success strong{color:var(--accent-3)}
     .toast.error{border-color:rgba(255,107,139,.24)}
     .toast.error strong{color:var(--bad)}
     .toast.warn{border-color:rgba(255,209,102,.24)}
     .toast.warn strong{color:var(--warn)}
-
-    .status-bar{
-      height:4px;
-      width:100%;
-      border-radius:999px;
-      overflow:hidden;
-      background:rgba(255,255,255,.06);
-    }
-
-    .status-bar > span{
-      display:block;
-      width:0;
-      height:100%;
-      background:linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition:width .5s ease;
-    }
 
     .overlay{
       position:fixed;
@@ -561,10 +687,10 @@
       display:grid;
       place-items:center;
       background:
-        radial-gradient(circle at 50% 20%, rgba(108,240,255,.08), transparent 28%),
+        radial-gradient(circle at 50% 20%, rgba(103,241,255,.08), transparent 28%),
         linear-gradient(180deg, rgba(3,6,12,.92), rgba(2,4,8,.96));
-      backdrop-filter: blur(10px);
-      transition: opacity .45s ease, visibility .45s ease;
+      backdrop-filter:blur(10px);
+      transition:opacity .45s ease, visibility .45s ease;
     }
 
     .overlay.hidden{
@@ -573,101 +699,91 @@
     }
 
     .loader{
-      width:min(420px, calc(100vw - 32px));
+      width:min(440px, calc(100vw - 32px));
       padding:24px;
-      border:1px solid rgba(166,209,255,.16);
+      border:1px solid rgba(173,213,255,.16);
       border-radius:26px;
-      background:rgba(8,14,24,.74);
+      background:rgba(8,14,24,.78);
       box-shadow:var(--shadow);
-      backdrop-filter: blur(16px);
+      backdrop-filter:blur(16px);
     }
 
-    .loader .ring{
+    .loader-head{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .ring{
       width:60px;
       height:60px;
       border-radius:50%;
-      border:3px solid rgba(108,240,255,.16);
+      border:3px solid rgba(103,241,255,.16);
       border-top-color:var(--accent);
-      margin-bottom:16px;
       animation:spin .9s linear infinite;
+      flex:none;
     }
 
     .loader h2{
       margin:0 0 6px;
-      font-size:1.2rem;
+      font-size:1.18rem;
       letter-spacing:-.02em;
     }
 
     .loader p{
-      margin:0 0 18px;
+      margin:0;
       color:var(--muted);
       line-height:1.6;
     }
 
-    .loader .status-bar{margin-top:16px}
-
-    .diagnostic{
-      padding:20px;
-    }
-
-    .diag-list{
-      display:grid;
-      gap:10px;
-      margin-top:14px;
-    }
-
-    .diag-item{
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      align-items:center;
-      padding:12px 14px;
-      border-radius:16px;
-      border:1px solid rgba(166,209,255,.12);
-      background:rgba(7,14,26,.56);
-    }
-
-    .diag-item span{
-      color:var(--muted);
-      font-size:.9rem;
-    }
-
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 10px;
+    .progress{
+      margin-top:18px;
+      height:4px;
+      width:100%;
       border-radius:999px;
-      font-size:.77rem;
-      letter-spacing:.14em;
-      text-transform:uppercase;
+      overflow:hidden;
+      background:rgba(255,255,255,.06);
+    }
+
+    .progress > span{
+      display:block;
+      width:0;
+      height:100%;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition:width .5s ease;
+    }
+
+    .sr-only{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0, 0, 0, 0);
       white-space:nowrap;
+      border:0;
     }
 
-    .badge::before{
-      content:"";
-      width:8px;
-      height:8px;
-      border-radius:50%;
-      background:currentColor;
-      box-shadow:0 0 12px currentColor;
-    }
-
-    .badge.good{color:var(--good);background:rgba(83,240,177,.08);border:1px solid rgba(83,240,177,.18)}
-    .badge.warn{color:var(--warn);background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.18)}
-    .badge.bad{color:var(--bad);background:rgba(255,107,139,.08);border:1px solid rgba(255,107,139,.18)}
+    .hidden{display:none !important}
 
     @keyframes spin{to{transform:rotate(360deg)}}
     @keyframes toast-in{
       from{opacity:0;transform:translateY(10px) scale(.98)}
       to{opacity:1;transform:translateY(0) scale(1)}
     }
+    @keyframes shimmer{
+      0%{background-position:200% 0}
+      100%{background-position:-200% 0}
+    }
 
-    @media (max-width: 1040px){
+    @media (max-width: 1100px){
       .hero,
-      .grid,
-      .stats{
-        grid-template-columns:1fr 1fr;
+      .details{
+        grid-template-columns:1fr;
+      }
+      .grid{
+        grid-template-columns:repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -676,23 +792,34 @@
       .shell{border-radius:28px}
       header,
       .hero,
-      .section,
-      .stats,
-      .footerbar{padding-left:16px; padding-right:16px}
-      .hero{grid-template-columns:1fr}
-      .grid,
-      .stats{grid-template-columns:1fr}
-      .hero-copy{padding:22px}
-      .hero-copy h2{max-width:none}
-      .node{grid-template-columns: 42px 1fr; grid-template-areas:"icon body" "pill pill"}
-      .node-icon{grid-area:icon}
-      .node > div{grid-area:body}
-      .node .pill{grid-area:pill; justify-self:start}
+      .forecast,
+      .details,
+      .footerbar{
+        padding-left:16px;
+        padding-right:16px;
+      }
+      .search-panel{padding:22px}
+      .search-panel h2{max-width:none}
+      .search-form{grid-template-columns:1fr; }
+      .search-form .btn{width:100%; justify-content:center}
       .chip-row{justify-content:flex-start}
-      .cta-row{gap:10px}
-      .btn{width:100%; justify-content:center}
+      .meta-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .weather-main{grid-template-columns:1fr}
+      .weather-icon{width:78px;height:78px;font-size:2rem}
       .footerbar{align-items:flex-start}
-      .signal{text-align:left; min-width:0}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,
+      *::before,
+      *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+      }
     }
   </style>
 </head>
@@ -700,11 +827,15 @@
   <canvas id="particles" aria-hidden="true"></canvas>
 
   <div class="overlay" id="overlay" aria-live="polite">
-    <div class="loader panel">
-      <div class="ring" aria-hidden="true"></div>
-      <h2>Inicializando o mapa de arquitetura</h2>
-      <p>Carregando a leitura rápida da sua stack em uma interface estática, responsiva e pronta para GitHub Pages.</p>
-      <div class="status-bar" aria-hidden="true"><span id="loadBar"></span></div>
+    <div class="loader">
+      <div class="loader-head">
+        <div class="ring" aria-hidden="true"></div>
+        <div>
+          <h2>Sincronizando clima local</h2>
+          <p>Detectando sua cidade e preparando a leitura da previsao em tempo real.</p>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
     </div>
   </div>
 
@@ -712,159 +843,198 @@
     <div class="shell">
       <header>
         <div class="brand">
-          <div class="logo">GA</div>
+          <div class="logo">CN</div>
           <div>
-            <h1>gerar-uma-p-gina</h1>
-            <p>Arquitetura resumida em uma página estática, com leitura visual rápida.</p>
+            <h1>Clima Neon</h1>
+            <p>Previsao do tempo da sua cidade em uma pagina estatica.</p>
           </div>
         </div>
-        <div class="chip-row" aria-label="Resumo do stack">
-          <span class="chip"><strong>Frontend</strong> HTML, CSS, JS</span>
+        <div class="chip-row" aria-label="Resumo da interface">
+          <span class="chip"><strong>Stack</strong> HTML, CSS, JS</span>
+          <span class="chip"><strong>Data</strong> Open-Meteo</span>
           <span class="chip"><strong>Deploy</strong> GitHub Pages</span>
-          <span class="chip"><strong>Dados</strong> Supabase opcional</span>
         </div>
       </header>
 
       <section class="hero">
-        <article class="panel hero-copy">
+        <article class="panel search-panel">
+          <div class="eyebrow">Tech-noir / clima local</div>
           <div>
-            <div class="eyebrow">Tech-noir / architecture brief</div>
-            <h2>Uma explicação rápida da sua arquitetura.</h2>
-            <p>
-              A página organiza a stack em camadas simples: interface estática no navegador, dados externos só quando
-              necessários, e publicação sem backend local. O resultado é leve, direto e fácil de publicar.
+            <h2 id="headline">Descubra o clima da sua cidade.</h2>
+            <p id="introText">
+              A pagina tenta identificar sua localizacao, busca a cidade automaticamente e mostra a previsao atual
+              e os proximos dias sem backend local.
             </p>
           </div>
 
-          <div class="cta-row">
-            <button class="btn btn-primary" id="copySummary">Copiar resumo</button>
-            <button class="btn btn-secondary" id="runDiagnostics">Executar diagnóstico</button>
-            <button class="btn btn-ghost" id="toggleMotion" aria-pressed="true">Animação: ativa</button>
+          <form class="search-form" id="cityForm">
+            <label class="field">
+              <span class="sr-only">Cidade</span>
+              <input id="cityInput" type="text" inputmode="search" autocomplete="address-level2"
+                placeholder="Digite sua cidade, ex: Sao Paulo" />
+            </label>
+            <button class="btn btn-primary" id="searchBtn" type="submit">Buscar clima</button>
+            <button class="btn btn-secondary" id="useLocationBtn" type="button">Usar minha localizacao</button>
+          </form>
+
+          <div class="mini-row">
+            <span class="mini-chip">Geolocalizacao opcional</span>
+            <span class="mini-chip">Sem backend</span>
+            <span class="mini-chip">Atualizacao automatica</span>
           </div>
         </article>
 
         <aside class="hero-side">
-          <div class="panel map-card">
-            <div class="map-title">
+          <div class="panel current-card" id="currentCard">
+            <div class="current-top">
               <div>
-                <h3>Fluxo principal</h3>
-                <span>Da abertura à entrega final</span>
+                <h3>Agora</h3>
+                <span id="cityLabel">Aguardando localizacao</span>
               </div>
-              <span class="pill">Static-first</span>
+              <span class="status-pill" id="weatherStatus">Carregando</span>
             </div>
-            <div class="flow">
-              <div class="node">
-                <div class="node-icon">1</div>
-                <div>
-                  <strong>Browser</strong>
-                  <small>Renderiza a interface diretamente em um único `index.html`.</small>
-                </div>
-                <span class="pill">UI</span>
-              </div>
-              <div class="node">
-                <div class="node-icon">2</div>
-                <div>
-                  <strong>Logic Layer</strong>
-                  <small>JavaScript controla estados, feedback visual e microinterações.</small>
-                </div>
-                <span class="pill">JS</span>
-              </div>
-              <div class="node">
-                <div class="node-icon">3</div>
-                <div>
-                  <strong>Supabase</strong>
-                  <small>Entra apenas se houver persistência ou dados externos a salvar.</small>
-                </div>
-                <span class="pill">Optional</span>
-              </div>
-              <div class="node">
-                <div class="node-icon">4</div>
-                <div>
-                  <strong>GitHub Pages</strong>
-                  <small>Hospedagem estática sem backend local ou banco SQLite.</small>
-                </div>
-                <span class="pill">Deploy</span>
-              </div>
+
+            <div id="currentContent" class="loading-shell">
+              <div class="skeleton sk-big"></div>
+              <div class="skeleton sk-line" style="width:72%"></div>
+              <div class="skeleton sk-line" style="width:52%"></div>
             </div>
           </div>
 
-          <div class="panel diagnostic" id="diagnosticPanel">
-            <div class="map-title">
+          <div class="panel state-panel">
+            <div class="state-line">
               <div>
                 <h3>Estado do sistema</h3>
-                <span>Feedback visual em tempo real</span>
+                <p id="stateCopy">Aguardando resposta da API.</p>
               </div>
-              <span class="pill" id="systemStateLabel">Pronto</span>
+              <span class="status-pill" id="systemStatus">Inicializando</span>
             </div>
-            <div id="diagnosticBody">
-              <div class="diag-list" id="diagList"></div>
+            <div class="details-list" id="stateList">
+              <div class="detail-row">
+                <span>Fonte de dados</span>
+                <strong>Open-Meteo</strong>
+              </div>
+              <div class="detail-row">
+                <span>Modo</span>
+                <strong>Static-first</strong>
+              </div>
+              <div class="detail-row">
+                <span>Privacidade</span>
+                <strong>Sem login</strong>
+              </div>
             </div>
           </div>
         </aside>
       </section>
 
-      <section class="section">
+      <section class="forecast">
         <div class="section-head">
           <div>
-            <h3>Blocos da arquitetura</h3>
-            <span>O que cada camada faz no conjunto</span>
+            <h3>Previsao dos proximos dias</h3>
+            <span id="forecastSubtitle">Os cards carregam assim que a cidade e confirmada.</span>
           </div>
-          <span class="pill">Responsive</span>
+          <span class="status-pill" id="forecastBadge">Aguardando</span>
         </div>
-
-        <div class="grid">
-          <article class="panel feature">
-            <div class="icon">◫</div>
-            <h4>Interface enxuta</h4>
-            <p>Uma só página, sem roteamento complexo, para explicar o sistema com leitura rápida e foco total na mensagem.</p>
-          </article>
-          <article class="panel feature">
-            <div class="icon">◈</div>
-            <h4>Estados claros</h4>
-            <p>Carregamento, sucesso, aviso e erro aparecem com contraste suficiente para diagnosticar qualquer falha visualmente.</p>
-          </article>
-          <article class="panel feature">
-            <div class="icon">⟡</div>
-            <h4>Persistência opcional</h4>
-            <p>Se precisar salvar dados, a integração deve ir ao Supabase via SDK ESM, sem expor segredos no frontend.</p>
-          </article>
-          <article class="panel feature">
-            <div class="icon">⌁</div>
-            <h4>Deploy estático</h4>
-            <p>O app nasce pronto para GitHub Pages, mantendo custo baixo e implantação simples sem servidor local.</p>
-          </article>
+        <div class="grid" id="forecastGrid">
+          <div class="panel forecast-card">
+            <div class="skeleton sk-line" style="width:42%"></div>
+            <div class="skeleton sk-card"></div>
+            <div class="skeleton sk-line" style="width:58%"></div>
+            <div class="skeleton sk-line" style="width:82%"></div>
+          </div>
+          <div class="panel forecast-card">
+            <div class="skeleton sk-line" style="width:42%"></div>
+            <div class="skeleton sk-card"></div>
+            <div class="skeleton sk-line" style="width:58%"></div>
+            <div class="skeleton sk-line" style="width:82%"></div>
+          </div>
+          <div class="panel forecast-card">
+            <div class="skeleton sk-line" style="width:42%"></div>
+            <div class="skeleton sk-card"></div>
+            <div class="skeleton sk-line" style="width:58%"></div>
+            <div class="skeleton sk-line" style="width:82%"></div>
+          </div>
+          <div class="panel forecast-card">
+            <div class="skeleton sk-line" style="width:42%"></div>
+            <div class="skeleton sk-card"></div>
+            <div class="skeleton sk-line" style="width:58%"></div>
+            <div class="skeleton sk-line" style="width:82%"></div>
+          </div>
+          <div class="panel forecast-card">
+            <div class="skeleton sk-line" style="width:42%"></div>
+            <div class="skeleton sk-card"></div>
+            <div class="skeleton sk-line" style="width:58%"></div>
+            <div class="skeleton sk-line" style="width:82%"></div>
+          </div>
         </div>
       </section>
 
-      <section class="stats">
-        <article class="panel stat">
-          <div>
-            <strong>1 arquivo</strong>
-            <span>Estrutura principal concentrada em `index.html`.</span>
+      <section class="details">
+        <article class="panel details-panel">
+          <div class="section-head" style="margin-bottom:0">
+            <div>
+              <h3>Detalhes atuais</h3>
+              <span>Leitura rapida do clima agora</span>
+            </div>
+            <span class="status-pill" id="detailsBadge">Offline</span>
           </div>
-          <div class="signal">Self-contained</div>
+          <p class="forecast-note" id="detailsText">
+            Quando a busca for concluida, esta area mostra temperatura sentida, vento, umidade e precipitacao.
+          </p>
+          <div class="details-list" id="detailList">
+            <div class="detail-row">
+              <span>Temperatura sentida</span>
+              <strong>--</strong>
+            </div>
+            <div class="detail-row">
+              <span>Umidade</span>
+              <strong>--</strong>
+            </div>
+            <div class="detail-row">
+              <span>Vento</span>
+              <strong>--</strong>
+            </div>
+            <div class="detail-row">
+              <span>Precipitacao</span>
+              <strong>--</strong>
+            </div>
+          </div>
         </article>
-        <article class="panel stat">
-          <div>
-            <strong>0 backend</strong>
-            <span>Sem Node, Flask, FastAPI, Express ou SQLite.</span>
+
+        <article class="panel details-panel">
+          <div class="section-head" style="margin-bottom:0">
+            <div>
+              <h3>Fluxo</h3>
+              <span>Como a pagina funciona</span>
+            </div>
+            <span class="status-pill good">Static</span>
           </div>
-          <div class="signal">Static only</div>
-        </article>
-        <article class="panel stat">
-          <div>
-            <strong>100%</strong>
-            <span>Visual dark tech-noir com glassmorphism responsivo.</span>
+          <div class="details-list" style="margin-top:14px">
+            <div class="detail-row">
+              <span>1. Localizacao</span>
+              <strong>GPS ou busca manual</strong>
+            </div>
+            <div class="detail-row">
+              <span>2. Geocoding</span>
+              <strong>Resolve cidade em coordenadas</strong>
+            </div>
+            <div class="detail-row">
+              <span>3. Previsao</span>
+              <strong>Consulta Open-Meteo</strong>
+            </div>
+            <div class="detail-row">
+              <span>4. Entrega</span>
+              <strong>Cards responsivos e claros</strong>
+            </div>
           </div>
-          <div class="signal">Noir UI</div>
         </article>
       </section>
 
       <div class="footerbar">
         <div class="meta">
-          Pronto para publicar em <code>GitHub Pages</code> como uma página estática simples e rápida.
+          Pronto para publicar em <code>GitHub Pages</code> como uma pagina estatica unica.
         </div>
-        <button class="btn btn-ghost" id="forceError">Mostrar estado de erro</button>
+        <button class="btn btn-ghost" id="refreshBtn" type="button">Recarregar dados</button>
       </div>
     </div>
   </main>
@@ -872,124 +1042,525 @@
   <div class="toast-area" id="toastArea" aria-live="polite" aria-atomic="true"></div>
 
   <script>
-    (function () {
+    (() => {
       const overlay = document.getElementById('overlay');
-      const loadBar = document.getElementById('loadBar');
+      const progressBar = document.getElementById('progressBar');
       const toastArea = document.getElementById('toastArea');
-      const copySummaryBtn = document.getElementById('copySummary');
-      const runDiagnosticsBtn = document.getElementById('runDiagnostics');
-      const toggleMotionBtn = document.getElementById('toggleMotion');
-      const forceErrorBtn = document.getElementById('forceError');
-      const diagList = document.getElementById('diagList');
-      const diagnosticPanel = document.getElementById('diagnosticPanel');
-      const systemStateLabel = document.getElementById('systemStateLabel');
+      const cityForm = document.getElementById('cityForm');
+      const cityInput = document.getElementById('cityInput');
+      const searchBtn = document.getElementById('searchBtn');
+      const useLocationBtn = document.getElementById('useLocationBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const headline = document.getElementById('headline');
+      const introText = document.getElementById('introText');
+      const cityLabel = document.getElementById('cityLabel');
+      const weatherStatus = document.getElementById('weatherStatus');
+      const systemStatus = document.getElementById('systemStatus');
+      const forecastBadge = document.getElementById('forecastBadge');
+      const detailsBadge = document.getElementById('detailsBadge');
+      const stateCopy = document.getElementById('stateCopy');
+      const forecastSubtitle = document.getElementById('forecastSubtitle');
+      const currentContent = document.getElementById('currentContent');
+      const forecastGrid = document.getElementById('forecastGrid');
+      const detailsText = document.getElementById('detailsText');
+      const detailList = document.getElementById('detailList');
       const canvas = document.getElementById('particles');
       const ctx = canvas.getContext('2d');
 
-      const summary = 'Arquitetura estática em HTML, CSS e JavaScript, com visual tech-noir, estados de feedback claros e deploy no GitHub Pages. Se houver persistência, a integração deve ser feita com Supabase via SDK ESM, sem backend local.';
-
-      const state = {
+      const appState = {
         motion: true,
         loading: true,
+        city: '',
+        coords: null,
+        weather: null,
+        locationDenied: false,
       };
 
-      const checks = [
-        {
-          label: 'Renderização estática',
-          detail: 'index.html único e pronto para publicação',
-          check: () => true,
-        },
-        {
-          label: 'Clipboard',
-          detail: 'copia o resumo quando o navegador permite',
-          check: () => Boolean(navigator.clipboard && navigator.clipboard.writeText),
-        },
-        {
-          label: 'Animações',
-          detail: 'efeitos leves e desativáveis',
-          check: () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches === false,
-        },
-      ];
+      const weatherMap = {
+        0: { label: 'Céu limpo', icon: '☀', vibe: 'Clima estável e visibilidade alta.' },
+        1: { label: 'Poucas nuvens', icon: '⛅', vibe: 'Tempo aberto com algumas nuvens.' },
+        2: { label: 'Parcialmente nublado', icon: '⛅', vibe: 'Cobertura variavel de nuvens.' },
+        3: { label: 'Nublado', icon: '☁', vibe: 'Camada de nuvens dominante.' },
+        45: { label: 'Névoa', icon: '🌫', vibe: 'Visibilidade reduzida por nevoeiro.' },
+        48: { label: 'Névoa gelada', icon: '🌫', vibe: 'Neblina com cristais de gelo.' },
+        51: { label: 'Garoa fraca', icon: '🌦', vibe: 'Chuvisco leve e fino.' },
+        53: { label: 'Garoa moderada', icon: '🌦', vibe: 'Garoa persistente no ar.' },
+        55: { label: 'Garoa intensa', icon: '🌧', vibe: 'Umidade mais pesada e constante.' },
+        56: { label: 'Garoa congelante fraca', icon: '🌧', vibe: 'Possibilidade de congelamento.' },
+        57: { label: 'Garoa congelante forte', icon: '🌧', vibe: 'Chuva fria com risco de gelo.' },
+        61: { label: 'Chuva fraca', icon: '🌧', vibe: 'Chuva leve e irregular.' },
+        63: { label: 'Chuva moderada', icon: '🌧', vibe: 'Chuva com intensidade intermediaria.' },
+        65: { label: 'Chuva forte', icon: '⛈', vibe: 'Precipitacao intensa.' },
+        66: { label: 'Chuva congelante fraca', icon: '🌧', vibe: 'Chuva fria com risco de gelo.' },
+        67: { label: 'Chuva congelante forte', icon: '🌧', vibe: 'Instabilidade com frio acentuado.' },
+        71: { label: 'Neve fraca', icon: '❄', vibe: 'Pelos finos de neve.' },
+        73: { label: 'Neve moderada', icon: '❄', vibe: 'Nevasca leve a intermediaria.' },
+        75: { label: 'Neve forte', icon: '🌨', vibe: 'Acúmulo rapido de neve.' },
+        77: { label: 'Grãos de neve', icon: '❄', vibe: 'Precipitacao granular.' },
+        80: { label: 'Pancadas fracas', icon: '🌦', vibe: 'Pancadas passageiras.' },
+        81: { label: 'Pancadas moderadas', icon: '🌧', vibe: 'Chuva em intervalos curtos.' },
+        82: { label: 'Pancadas fortes', icon: '⛈', vibe: 'Pancadas intensas e localizadas.' },
+        85: { label: 'Neve fraca', icon: '❄', vibe: 'Pancadas de neve leves.' },
+        86: { label: 'Neve forte', icon: '🌨', vibe: 'Neve com maior volume.' },
+        95: { label: 'Tempestade', icon: '⛈', vibe: 'Atividade eletrica no radar.' },
+        96: { label: 'Tempestade com granizo', icon: '⛈', vibe: 'Risco de granizo pequeno.' },
+        99: { label: 'Tempestade severa', icon: '⛈', vibe: 'Granizo e instabilidade forte.' },
+      };
+
+      const weekdaysPt = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'];
 
       function toast(type, title, message) {
         const el = document.createElement('div');
         el.className = `toast ${type}`;
         el.innerHTML = `<strong>${title}</strong><p>${message}</p>`;
         toastArea.appendChild(el);
-        setTimeout(() => {
+        window.setTimeout(() => {
           el.style.opacity = '0';
           el.style.transform = 'translateY(8px) scale(.98)';
           el.style.transition = 'opacity .22s ease, transform .22s ease';
         }, 2800);
-        setTimeout(() => el.remove(), 3200);
+        window.setTimeout(() => el.remove(), 3200);
       }
 
-      function renderDiagnostics(forceBad) {
-        diagList.innerHTML = '';
-        const results = checks.map((item) => {
-          const pass = forceBad ? item.label !== 'Clipboard' : item.check();
-          return { ...item, pass };
-        });
+      function setStatus(label, tone, copy) {
+        weatherStatus.textContent = label;
+        weatherStatus.className = `status-pill ${tone || ''}`.trim();
+        systemStatus.textContent = label;
+        systemStatus.className = `status-pill ${tone || ''}`.trim();
+        forecastBadge.textContent = label;
+        forecastBadge.className = `status-pill ${tone || ''}`.trim();
+        detailsBadge.textContent = label;
+        detailsBadge.className = `status-pill ${tone || ''}`.trim();
+        stateCopy.textContent = copy;
+      }
 
-        const hasError = results.some((item) => !item.pass);
-        const hasWarning = !hasError && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function weatherByCode(code) {
+        return weatherMap[code] || { label: 'Clima indefinido', icon: '◌', vibe: 'Sem correspondencia exata no codigo.' };
+      }
 
-        systemStateLabel.textContent = hasError ? 'Erro' : hasWarning ? 'Aviso' : 'Pronto';
-        systemStateLabel.className = `pill ${hasError ? 'bad' : hasWarning ? 'warn' : 'good'}`;
+      function formatDate(dateString) {
+        const date = new Date(dateString + 'T12:00:00');
+        return weekdaysPt[date.getDay()];
+      }
 
-        diagnosticPanel.style.borderColor = hasError
-          ? 'rgba(255,107,139,.28)'
-          : hasWarning
-            ? 'rgba(255,209,102,.24)'
-            : 'rgba(83,240,177,.2)';
+      function formatNumber(value, digits = 0) {
+        if (value === null || value === undefined || Number.isNaN(value)) return '--';
+        return new Intl.NumberFormat('pt-BR', {
+          maximumFractionDigits: digits,
+          minimumFractionDigits: digits,
+        }).format(value);
+      }
 
-        results.forEach((item) => {
-          const row = document.createElement('div');
-          row.className = 'diag-item';
-          row.innerHTML = `
-            <div>
-              <strong>${item.label}</strong>
-              <span>${item.detail}</span>
+      function setLoadingUI(active) {
+        appState.loading = active;
+        searchBtn.disabled = active;
+        useLocationBtn.disabled = active;
+        refreshBtn.disabled = active;
+        progressBar.style.width = active ? '42%' : '100%';
+        if (active) {
+          setStatus('Carregando', '', 'Buscando dados de clima e localizacao.');
+        }
+      }
+
+      function renderCurrentSkeleton() {
+        currentContent.className = 'loading-shell';
+        currentContent.innerHTML = `
+          <div class="skeleton sk-big"></div>
+          <div class="skeleton sk-line" style="width:72%"></div>
+          <div class="skeleton sk-line" style="width:52%"></div>
+        `;
+      }
+
+      function renderForecastSkeleton() {
+        forecastGrid.innerHTML = Array.from({ length: 5 }, () => `
+          <div class="panel forecast-card">
+            <div class="skeleton sk-line" style="width:42%"></div>
+            <div class="skeleton sk-card"></div>
+            <div class="skeleton sk-line" style="width:58%"></div>
+            <div class="skeleton sk-line" style="width:82%"></div>
+          </div>
+        `).join('');
+      }
+
+      function renderDetailsSkeleton() {
+        detailList.innerHTML = `
+          <div class="detail-row"><span>Temperatura sentida</span><strong>--</strong></div>
+          <div class="detail-row"><span>Umidade</span><strong>--</strong></div>
+          <div class="detail-row"><span>Vento</span><strong>--</strong></div>
+          <div class="detail-row"><span>Precipitacao</span><strong>--</strong></div>
+        `;
+      }
+
+      function renderWeather(data) {
+        const current = data.current;
+        const daily = data.daily;
+        const city = data.city;
+        const currentWeather = weatherByCode(current.weather_code);
+
+        appState.city = city;
+        appState.weather = data;
+
+        cityLabel.textContent = `${city.name}${city.admin ? `, ${city.admin}` : ''} • ${city.country}`;
+        headline.textContent = `Clima em ${city.name}.`;
+        introText.textContent = `A previsao agora mostra ${currentWeather.label.toLowerCase()} em ${city.name}, com leitura atual e resumo dos proximos dias.`;
+        forecastSubtitle.textContent = `Atualizado para ${city.name} no fuso ${data.timezone}.`;
+
+        setStatus(currentWeather.label, 'good', currentWeather.vibe);
+
+        currentContent.className = '';
+        currentContent.innerHTML = `
+          <div class="weather-main">
+            <div class="weather-icon" aria-hidden="true">${currentWeather.icon}</div>
+            <div class="temp-wrap">
+              <strong>${formatNumber(current.temperature_2m, 1)}°</strong>
+              <small>${currentWeather.label} • Sensacao ${formatNumber(current.apparent_temperature, 1)}°</small>
             </div>
-            <div class="badge ${item.pass ? 'good' : 'bad'}">${item.pass ? 'OK' : 'Falha'}</div>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span>Umidade</span>
+              <strong>${formatNumber(current.relative_humidity_2m)}%</strong>
+            </div>
+            <div class="meta-item">
+              <span>Vento</span>
+              <strong>${formatNumber(current.wind_speed_10m, 1)} km/h</strong>
+            </div>
+            <div class="meta-item">
+              <span>Precipitacao</span>
+              <strong>${formatNumber(current.precipitation, 1)} mm</strong>
+            </div>
+            <div class="meta-item">
+              <span>Atualizacao</span>
+              <strong>${new Intl.DateTimeFormat('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit',
+              }).format(new Date(current.time))}</strong>
+            </div>
+          </div>
+        `;
+
+        forecastGrid.innerHTML = daily.time.map((date, index) => {
+          const code = daily.weather_code[index];
+          const meta = weatherByCode(code);
+          return `
+            <article class="panel forecast-card">
+              <div class="day">
+                <div>
+                  <strong>${index === 0 ? 'Hoje' : formatDate(date)}</strong>
+                  <span>${new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' }).format(new Date(date + 'T12:00:00'))}</span>
+                </div>
+                <div class="forecast-icon" aria-hidden="true">${meta.icon}</div>
+              </div>
+              <div class="forecast-range">
+                <span>${meta.label}</span>
+              </div>
+              <div class="forecast-range">
+                <span>Max</span>
+                <strong>${formatNumber(daily.temperature_2m_max[index], 1)}°</strong>
+              </div>
+              <div class="forecast-range">
+                <span>Min</span>
+                <strong>${formatNumber(daily.temperature_2m_min[index], 1)}°</strong>
+              </div>
+              <div class="forecast-details">
+                <span>${meta.vibe}</span>
+                <span>Chance de chuva: ${formatNumber(daily.precipitation_probability_max[index])}%</span>
+              </div>
+            </article>
           `;
-          diagList.appendChild(row);
-        });
+        }).join('');
 
-        if (hasError) {
-          toast('error', 'Diagnóstico com erro', 'Um recurso essencial não respondeu como esperado.');
-        } else if (hasWarning) {
-          toast('warn', 'Diagnóstico com aviso', 'A interface pode reduzir animações conforme a preferência do sistema.');
-        } else {
-          toast('success', 'Diagnóstico pronto', 'Tudo está consistente para publicação estática.');
-        }
+        detailList.innerHTML = `
+          <div class="detail-row">
+            <span>Temperatura sentida</span>
+            <strong>${formatNumber(current.apparent_temperature, 1)}°</strong>
+          </div>
+          <div class="detail-row">
+            <span>Umidade</span>
+            <strong>${formatNumber(current.relative_humidity_2m)}%</strong>
+          </div>
+          <div class="detail-row">
+            <span>Vento</span>
+            <strong>${formatNumber(current.wind_speed_10m, 1)} km/h</strong>
+          </div>
+          <div class="detail-row">
+            <span>Precipitacao</span>
+            <strong>${formatNumber(current.precipitation, 1)} mm</strong>
+          </div>
+          <div class="detail-row">
+            <span>Codigo meteorologico</span>
+            <strong>${current.weather_code} - ${currentWeather.label}</strong>
+          </div>
+        `;
+
+        detailsText.textContent = `Sensacao termica de ${formatNumber(current.apparent_temperature, 1)}° e vento de ${formatNumber(current.wind_speed_10m, 1)} km/h para ${city.name}.`;
+        forecastBadge.textContent = 'Atualizado';
+        detailsBadge.textContent = 'Pronto';
+        systemStatus.textContent = 'Pronto';
+        toast('success', 'Clima carregado', `A previsao de ${city.name} foi atualizada com sucesso.`);
       }
 
-      async function copyToClipboard() {
+      function renderError(message, tone = 'error', title = 'Erro ao carregar') {
+        setStatus('Erro', 'bad', message);
+        currentContent.className = '';
+        currentContent.innerHTML = `
+          <div class="detail-row">
+            <span>Falha</span>
+            <strong>${message}</strong>
+          </div>
+          <div class="detail-row">
+            <span>Acao</span>
+            <strong>Tente outra cidade ou permita sua localizacao</strong>
+          </div>
+        `;
+        forecastGrid.innerHTML = `
+          <div class="panel forecast-card">
+            <div class="detail-row"><span>Sem dados</span><strong>Previsao indisponivel</strong></div>
+            <p class="forecast-note" style="margin:0">Nao foi possivel carregar a API neste momento.</p>
+          </div>
+        `;
+        detailList.innerHTML = `
+          <div class="detail-row"><span>Temperatura sentida</span><strong>--</strong></div>
+          <div class="detail-row"><span>Umidade</span><strong>--</strong></div>
+          <div class="detail-row"><span>Vento</span><strong>--</strong></div>
+          <div class="detail-row"><span>Precipitacao</span><strong>--</strong></div>
+        `;
+        forecastSubtitle.textContent = 'A API nao respondeu como esperado.';
+        toast(tone, title, message);
+      }
+
+      async function fetchJson(url, label) {
+        const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        if (!response.ok) {
+          throw new Error(`${label} respondeu com status ${response.status}`);
+        }
+        return response.json();
+      }
+
+      async function getCityFromCoords(latitude, longitude) {
+        const url = new URL('https://geocoding-api.open-meteo.com/v1/reverse');
+        url.search = new URLSearchParams({
+          latitude: String(latitude),
+          longitude: String(longitude),
+          language: 'pt',
+          format: 'json',
+          count: '1',
+        }).toString();
+        const data = await fetchJson(url.toString(), 'Geocoding reverso');
+        const city = data.results && data.results[0];
+        if (!city) throw new Error('Nao foi possivel identificar sua cidade.');
+        return {
+          name: city.name,
+          admin: city.admin1 || city.admin2 || '',
+          country: city.country,
+          latitude: city.latitude,
+          longitude: city.longitude,
+        };
+      }
+
+      async function searchCity(query) {
+        const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
+        url.search = new URLSearchParams({
+          name: query,
+          language: 'pt',
+          format: 'json',
+          count: '1',
+          country: '',
+        }).toString();
+        const data = await fetchJson(url.toString(), 'Busca de cidade');
+        const city = data.results && data.results[0];
+        if (!city) throw new Error(`Nao encontramos resultados para "${query}".`);
+        return {
+          name: city.name,
+          admin: city.admin1 || city.admin2 || '',
+          country: city.country,
+          latitude: city.latitude,
+          longitude: city.longitude,
+        };
+      }
+
+      async function fetchWeather(city) {
+        const url = new URL('https://api.open-meteo.com/v1/forecast');
+        url.search = new URLSearchParams({
+          latitude: String(city.latitude),
+          longitude: String(city.longitude),
+          current: [
+            'temperature_2m',
+            'apparent_temperature',
+            'relative_humidity_2m',
+            'wind_speed_10m',
+            'precipitation',
+            'weather_code',
+          ].join(','),
+          daily: [
+            'temperature_2m_max',
+            'temperature_2m_min',
+            'weather_code',
+            'precipitation_probability_max',
+          ].join(','),
+          timezone: 'auto',
+          forecast_days: '5',
+        }).toString();
+        const data = await fetchJson(url.toString(), 'Previsao do tempo');
+        return {
+          current: data.current,
+          daily: data.daily,
+          timezone: data.timezone,
+          city,
+        };
+      }
+
+      async function loadWeatherForCity(query) {
+        setLoadingUI(true);
+        renderCurrentSkeleton();
+        renderForecastSkeleton();
+        renderDetailsSkeleton();
+
         try {
-          await navigator.clipboard.writeText(summary);
-          toast('success', 'Resumo copiado', 'O texto curto da arquitetura foi enviado para a área de transferência.');
+          const city = query ? await searchCity(query) : await resolveFromLocation();
+          const weather = await fetchWeather(city);
+          renderWeather(weather);
+          setStatus(weatherByCode(weather.current.weather_code).label, 'good', weatherByCode(weather.current.weather_code).vibe);
         } catch (error) {
-          toast('error', 'Falha ao copiar', 'O navegador bloqueou a área de transferência neste contexto.');
+          console.error(error);
+          renderError(error.message || 'Falha inesperada ao consultar o clima.');
+        } finally {
+          appState.loading = false;
+          setLoadingUI(false);
+          progressBar.style.width = '100%';
+          window.setTimeout(() => {
+            overlay.classList.add('hidden');
+          }, 650);
         }
       }
 
-      function setMotion(enabled) {
-        state.motion = enabled;
-        toggleMotionBtn.textContent = enabled ? 'Animação: ativa' : 'Animação: pausada';
-        toggleMotionBtn.setAttribute('aria-pressed', String(enabled));
-        canvas.style.display = enabled ? 'block' : 'none';
-        if (!enabled) {
-          stopParticles();
-        } else {
-          startParticles();
+      async function loadWeatherForCityObject(city) {
+        setLoadingUI(true);
+        renderCurrentSkeleton();
+        renderForecastSkeleton();
+        renderDetailsSkeleton();
+
+        try {
+          const weather = await fetchWeather(city);
+          renderWeather(weather);
+          setStatus(weatherByCode(weather.current.weather_code).label, 'good', weatherByCode(weather.current.weather_code).vibe);
+        } catch (error) {
+          console.error(error);
+          renderError(error.message || 'Falha inesperada ao consultar o clima.');
+        } finally {
+          appState.loading = false;
+          setLoadingUI(false);
+          progressBar.style.width = '100%';
+          window.setTimeout(() => {
+            overlay.classList.add('hidden');
+          }, 650);
         }
       }
 
-      copySummaryBtn.addEventListener('click', copyToClipboard);
-      runDiagnosticsBtn.addEventListener('click', () => renderDiagnostics(false));
-      forceErrorBtn.addEventListener('click', () => renderDiagnostics(true));
-      toggleMotionBtn.addEventListener('click', () => setMotion(!state.motion));
+      async function resolveFromLocation() {
+        if (!navigator.geolocation) {
+          throw new Error('Geolocalizacao nao esta disponivel neste navegador.');
+        }
+
+        return new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(
+            async (position) => {
+              try {
+                const { latitude, longitude } = position.coords;
+                appState.coords = { latitude, longitude };
+                const city = await getCityFromCoords(latitude, longitude);
+                appState.locationDenied = false;
+                resolve(city);
+              } catch (error) {
+                reject(error);
+              }
+            },
+            (error) => {
+              appState.locationDenied = true;
+              if (error && error.code === 1) {
+                reject(new Error('Permissao de localizacao negada. Digite sua cidade para continuar.'));
+              } else if (error && error.code === 2) {
+                reject(new Error('Nao foi possivel obter sua localizacao agora.'));
+              } else {
+                reject(new Error('Tempo esgotado ao tentar localizar sua cidade.'));
+              }
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+          );
+        });
+      }
+
+      async function initialLoad() {
+        setLoadingUI(true);
+        progressBar.style.width = '28%';
+        renderCurrentSkeleton();
+        renderForecastSkeleton();
+        renderDetailsSkeleton();
+
+        try {
+          const city = await resolveFromLocation();
+          cityInput.value = city.name;
+          await loadWeatherForCityObject(city);
+        } catch (error) {
+          console.warn(error);
+          cityLabel.textContent = 'Localizacao indisponivel';
+          setStatus('Digite sua cidade', 'warn', error.message || 'Use a busca manual para continuar.');
+          weatherStatus.textContent = 'Digite a cidade';
+          systemStatus.textContent = 'Aguardando busca';
+          forecastBadge.textContent = 'Aguardando';
+          detailsBadge.textContent = 'Offline';
+          stateCopy.textContent = error.message || 'Use a busca manual para continuar.';
+          toast('warn', 'Localizacao manual', error.message || 'Digite sua cidade para carregar a previsao.');
+          overlay.classList.add('hidden');
+          appState.loading = false;
+          setLoadingUI(false);
+        }
+      }
+
+      cityForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const query = cityInput.value.trim();
+        if (!query) {
+          toast('warn', 'Informe uma cidade', 'Digite o nome da cidade para consultar o clima.');
+          cityInput.focus();
+          return;
+        }
+        setLoadingUI(true);
+        overlay.classList.remove('hidden');
+        progressBar.style.width = '35%';
+        await loadWeatherForCity(query);
+      });
+
+      useLocationBtn.addEventListener('click', async () => {
+        overlay.classList.remove('hidden');
+        progressBar.style.width = '24%';
+        setLoadingUI(true);
+        try {
+          const city = await resolveFromLocation();
+          cityInput.value = city.name;
+          await loadWeatherForCityObject(city);
+          toast('success', 'Localizacao aplicada', `Usando a sua cidade aproximada: ${city.name}.`);
+        } catch (error) {
+          renderError(error.message || 'Nao foi possivel usar sua localizacao.', 'warn', 'Localizacao indisponivel');
+          overlay.classList.add('hidden');
+          setLoadingUI(false);
+        }
+      });
+
+      refreshBtn.addEventListener('click', async () => {
+        const query = cityInput.value.trim();
+        overlay.classList.remove('hidden');
+        progressBar.style.width = '30%';
+        await loadWeatherForCity(query || '');
+      });
+
+      window.addEventListener('error', () => {
+        toast('error', 'Erro de runtime', 'Algo inesperado aconteceu durante a renderizacao.');
+      });
+
+      window.addEventListener('unhandledrejection', () => {
+        toast('error', 'Erro assíncrono', 'Uma requisicao assíncrona falhou.');
+      });
 
       let width = 0;
       let height = 0;
@@ -997,19 +1568,19 @@
       let animationFrame = 0;
       let particles = [];
 
-      function resize() {
-        width = canvas.width = Math.floor(window.innerWidth * (window.devicePixelRatio || 1));
-        height = canvas.height = Math.floor(window.innerHeight * (window.devicePixelRatio || 1));
+      function resizeCanvas() {
         dpr = window.devicePixelRatio || 1;
+        width = canvas.width = Math.floor(window.innerWidth * dpr);
+        height = canvas.height = Math.floor(window.innerHeight * dpr);
         canvas.style.width = '100%';
         canvas.style.height = '100%';
-        particles = Array.from({ length: Math.min(85, Math.floor(window.innerWidth / 14)) }, () => ({
+        particles = Array.from({ length: Math.min(88, Math.floor(window.innerWidth / 14)) }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
           r: 0.8 + Math.random() * 2.1,
-          vx: (-0.2 + Math.random() * 0.4) * dpr,
-          vy: (0.15 + Math.random() * 0.5) * dpr,
-          alpha: 0.2 + Math.random() * 0.65,
+          vx: (-0.18 + Math.random() * 0.36) * dpr,
+          vy: (0.16 + Math.random() * 0.48) * dpr,
+          alpha: 0.18 + Math.random() * 0.6,
         }));
       }
 
@@ -1025,53 +1596,38 @@
           if (p.y > height + 20) p.y = -20;
 
           ctx.beginPath();
-          ctx.fillStyle = `rgba(108,240,255,${p.alpha})`;
+          ctx.fillStyle = `rgba(103,241,255,${p.alpha})`;
           ctx.arc(p.x, p.y, p.r * dpr, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        if (state.motion) {
+        if (appState.motion) {
           animationFrame = window.requestAnimationFrame(frame);
         }
       }
 
       function startParticles() {
         cancelAnimationFrame(animationFrame);
-        if (state.motion) {
+        if (appState.motion) {
           animationFrame = window.requestAnimationFrame(frame);
         }
       }
 
-      function stopParticles() {
-        cancelAnimationFrame(animationFrame);
-        ctx.clearRect(0, 0, width, height);
-      }
-
+      resizeCanvas();
+      startParticles();
       window.addEventListener('resize', () => {
-        resize();
-        if (state.motion) {
-          startParticles();
-        }
+        resizeCanvas();
+        startParticles();
       });
 
-      window.addEventListener('error', () => {
-        toast('error', 'Erro de runtime', 'Algo inesperado aconteceu na renderização da interface.');
-      });
+      setTimeout(() => {
+        progressBar.style.width = '62%';
+      }, 220);
+      setTimeout(() => {
+        progressBar.style.width = '88%';
+      }, 480);
 
-      window.addEventListener('unhandledrejection', () => {
-        toast('error', 'Erro assíncrono', 'Uma operação assíncrona falhou durante a execução.');
-      });
-
-      resize();
-      renderDiagnostics(false);
-      setMotion(true);
-      loadBar.style.width = '100%';
-
-      window.setTimeout(() => {
-        overlay.classList.add('hidden');
-        state.loading = false;
-        toast('success', 'Página pronta', 'A leitura da arquitetura foi carregada com sucesso.');
-      }, 1100);
+      initialLoad();
     })();
   </script>
 </body>
