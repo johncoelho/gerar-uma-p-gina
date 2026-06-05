@@ -4,40 +4,43 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050816" />
-  <title>Previsão do tempo | Bento Gonçalves</title>
+  <meta name="description" content="Página estática que explica rapidamente a arquitetura do projeto em um visual tech-noir." />
+  <title>Gerar uma página | Arquitetura</title>
   <style>
     :root{
-      --bg-0:#03050c;
+      --bg-0:#02040a;
       --bg-1:#07111f;
-      --bg-2:#0d1b2e;
+      --bg-2:#0c1729;
       --glass: rgba(9, 18, 34, 0.62);
-      --glass-strong: rgba(13, 24, 44, 0.86);
-      --line: rgba(168, 208, 255, 0.14);
-      --text:#edf4ff;
-      --muted:#97a9c3;
-      --muted-2:#6f819d;
+      --glass-strong: rgba(11, 22, 40, 0.88);
+      --line: rgba(166, 209, 255, 0.14);
+      --line-strong: rgba(166, 209, 255, 0.24);
+      --text:#eef5ff;
+      --muted:#96a9c5;
+      --muted-2:#6f839f;
       --accent:#6cf0ff;
-      --accent-2:#8a7dff;
-      --good:#55f2b5;
+      --accent-2:#8b7cff;
+      --good:#53f0b1;
       --warn:#ffd166;
       --bad:#ff6b8b;
-      --shadow: 0 20px 80px rgba(0,0,0,.45);
-      --radius: 24px;
+      --shadow: 0 24px 90px rgba(0, 0, 0, .48);
+      --radius: 28px;
       --radius-sm: 18px;
       --max: 1180px;
     }
 
     *{box-sizing:border-box}
-    html,body{height:100%}
+    html{scroll-behavior:smooth}
     body{
       margin:0;
+      min-height:100vh;
       color:var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 15% 15%, rgba(108,240,255,.12), transparent 30%),
-        radial-gradient(circle at 85% 12%, rgba(138,125,255,.16), transparent 28%),
-        radial-gradient(circle at 50% 85%, rgba(85,242,181,.08), transparent 32%),
-        linear-gradient(180deg, var(--bg-0), var(--bg-1) 46%, #050916 100%);
+        radial-gradient(circle at 18% 18%, rgba(108,240,255,.14), transparent 26%),
+        radial-gradient(circle at 82% 10%, rgba(139,124,255,.16), transparent 24%),
+        radial-gradient(circle at 55% 88%, rgba(83,240,177,.08), transparent 28%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1) 42%, #040812 100%);
       overflow-x:hidden;
     }
 
@@ -49,9 +52,10 @@
       background:
         linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
-      opacity:.35;
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 38%, transparent 100%);
+      opacity:.3;
+      z-index:0;
     }
 
     canvas#particles{
@@ -59,9 +63,9 @@
       inset:0;
       width:100%;
       height:100%;
-      z-index:0;
       pointer-events:none;
-      opacity:.8;
+      z-index:0;
+      opacity:.72;
     }
 
     .app{
@@ -69,988 +73,1005 @@
       z-index:1;
       width:min(var(--max), calc(100% - 32px));
       margin:0 auto;
-      padding:28px 0 40px;
+      padding:28px 0 44px;
     }
 
     .shell{
       position:relative;
       border:1px solid var(--line);
-      border-radius:32px;
-      background: linear-gradient(180deg, rgba(11,20,37,.65), rgba(9,14,25,.38));
+      border-radius:34px;
+      background: linear-gradient(180deg, rgba(12, 19, 34, .76), rgba(7, 12, 21, .48));
       box-shadow: var(--shadow);
-      backdrop-filter: blur(24px);
       overflow:hidden;
+      backdrop-filter: blur(18px);
     }
 
     .shell::before{
       content:"";
       position:absolute;
-      inset:-2px;
+      inset:0;
       background:
-        linear-gradient(135deg, rgba(108,240,255,.14), transparent 34%),
-        linear-gradient(315deg, rgba(138,125,255,.14), transparent 38%);
-      opacity:.85;
+        radial-gradient(circle at top left, rgba(108,240,255,.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(139,124,255,.12), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,.04), transparent 20%);
       pointer-events:none;
-      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000,#000);
-      mask-composite: exclude;
-      padding:1px;
-      border-radius:32px;
     }
 
     header{
+      position:relative;
       display:flex;
+      align-items:center;
       justify-content:space-between;
-      align-items:flex-start;
-      gap:20px;
-      padding:28px 28px 18px;
-      border-bottom:1px solid rgba(255,255,255,.06);
+      gap:16px;
+      padding:22px 24px 0;
+      flex-wrap:wrap;
     }
 
     .brand{
       display:flex;
-      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .logo{
+      width:46px;
+      height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      color:#041019;
+      font-weight:800;
+      letter-spacing:.08em;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), transparent 35%),
+        linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 30px rgba(108,240,255,.18);
+      flex:none;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:1rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    .brand p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.4;
+    }
+
+    .chip-row{
+      display:flex;
       gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(166,209,255,.18);
+      background:rgba(8,16,30,.54);
+      color:var(--muted);
+      font-size:.82rem;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .chip strong{color:var(--text)}
+
+    .hero{
+      position:relative;
+      padding:26px 24px 20px;
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .panel{
+      position:relative;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(10,17,31,.66), rgba(7,12,20,.52));
+      overflow:hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .panel::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(135deg, rgba(108,240,255,.04), transparent 28%),
+        linear-gradient(315deg, rgba(139,124,255,.04), transparent 24%);
+      pointer-events:none;
+    }
+
+    .hero-copy{
+      padding:30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:22px;
+      min-height:100%;
     }
 
     .eyebrow{
       display:inline-flex;
       align-items:center;
       gap:10px;
-      color:var(--muted);
+      width:max-content;
+      padding:9px 14px;
+      border-radius:999px;
+      border:1px solid rgba(108,240,255,.22);
+      background:rgba(8,17,31,.55);
+      color:var(--accent);
       text-transform:uppercase;
-      letter-spacing:.26em;
+      letter-spacing:.18em;
       font-size:.72rem;
     }
 
     .eyebrow::before{
       content:"";
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:linear-gradient(180deg, var(--accent), var(--accent-2));
-      box-shadow:0 0 18px rgba(108,240,255,.75);
-    }
-
-    h1{
-      margin:0;
-      font-size:clamp(1.8rem, 4vw, 3.2rem);
-      line-height:1.02;
-      letter-spacing:-0.04em;
-    }
-
-    .subtitle{
-      margin:0;
-      color:var(--muted);
-      font-size:.98rem;
-      max-width:68ch;
-      line-height:1.6;
-    }
-
-    .header-meta{
-      display:flex;
-      flex-direction:column;
-      align-items:flex-end;
-      gap:10px;
-      text-align:right;
-      padding-top:4px;
-    }
-
-    .pill-row{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-      gap:10px;
-    }
-
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 14px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.08);
-      background:rgba(255,255,255,.04);
-      color:var(--text);
-      font-size:.85rem;
-      backdrop-filter: blur(16px);
-    }
-
-    .pill .dot{
       width:8px;
       height:8px;
       border-radius:50%;
       background:var(--good);
-      box-shadow:0 0 14px rgba(85,242,181,.65);
+      box-shadow:0 0 16px rgba(83,240,177,.8);
     }
 
-    .content{
-      display:grid;
-      grid-template-columns: 1.35fr .95fr;
-      gap:18px;
-      padding:18px;
+    .hero-copy h2{
+      margin:0;
+      font-size:clamp(2.2rem, 5vw, 4.8rem);
+      line-height:.95;
+      letter-spacing:-.05em;
+      max-width:12ch;
     }
 
-    .panel{
-      border:1px solid rgba(255,255,255,.06);
-      border-radius:var(--radius);
-      background: linear-gradient(180deg, rgba(12,22,39,.72), rgba(7,12,23,.6));
-      backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
-      overflow:hidden;
-    }
-
-    .hero{
-      padding:24px;
-      min-height: 340px;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      position:relative;
-      isolation:isolate;
-    }
-
-    .hero::after{
-      content:"";
-      position:absolute;
-      inset:auto -15% -35% auto;
-      width:420px;
-      height:420px;
-      border-radius:50%;
-      background: radial-gradient(circle, rgba(108,240,255,.18), transparent 70%);
-      filter: blur(12px);
-      z-index:-1;
-      pointer-events:none;
-    }
-
-    .hero-top{
-      display:flex;
-      justify-content:space-between;
-      gap:18px;
-      align-items:flex-start;
-      flex-wrap:wrap;
-    }
-
-    .location{
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-    }
-
-    .location strong{
-      font-size:1.05rem;
-      color:var(--accent);
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
-
-    .location span{
+    .hero-copy p{
+      margin:0;
+      max-width:62ch;
       color:var(--muted);
-      line-height:1.5;
+      font-size:1.02rem;
+      line-height:1.7;
     }
 
-    .weather-visual{
-      min-width:160px;
+    .cta-row{
       display:flex;
-      flex-direction:column;
-      align-items:flex-end;
-      gap:8px;
-      text-align:right;
-    }
-
-    .icon{
-      font-size:3.8rem;
-      line-height:1;
-      filter: drop-shadow(0 0 22px rgba(108,240,255,.28));
-    }
-
-    .condition{
-      color:var(--muted);
-      font-size:.96rem;
-    }
-
-    .temperature{
-      display:flex;
-      align-items:flex-end;
-      gap:14px;
-      margin-top:14px;
-    }
-
-    .temp-value{
-      font-size:clamp(4rem, 12vw, 7rem);
-      line-height:.9;
-      letter-spacing:-0.08em;
-      font-weight:800;
-      background: linear-gradient(180deg, #f8fdff, #8edfff 60%, #4fd9ff 100%);
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-      text-shadow:0 0 36px rgba(108,240,255,.12);
-    }
-
-    .temp-unit{
-      font-size:1.25rem;
-      color:var(--muted);
-      margin-bottom:10px;
-    }
-
-    .feels{
-      color:var(--muted);
-      font-size:1rem;
-      margin-top:-8px;
-    }
-
-    .metrics{
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
       gap:12px;
-      margin-top:18px;
+      flex-wrap:wrap;
+      align-items:center;
     }
 
-    .metric{
-      padding:14px 15px;
-      border-radius:18px;
-      background:rgba(255,255,255,.035);
-      border:1px solid rgba(255,255,255,.06);
-    }
-
-    .metric label{
-      display:block;
-      color:var(--muted-2);
-      font-size:.78rem;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      margin-bottom:8px;
-    }
-
-    .metric strong{
-      display:block;
-      font-size:1.1rem;
+    .btn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      color:var(--text);
+      border-radius:14px;
+      padding:13px 16px;
+      font:inherit;
       font-weight:700;
+      letter-spacing:.01em;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{
+      background:linear-gradient(135deg, rgba(108,240,255,.95), rgba(139,124,255,.92));
+      color:#05111a;
+      box-shadow:0 12px 30px rgba(108,240,255,.18);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(166,209,255,.18);
+      background:rgba(9,16,29,.68);
       color:var(--text);
     }
 
-    .side{
-      display:flex;
-      flex-direction:column;
-      gap:18px;
+    .btn-ghost{
+      border:1px solid rgba(166,209,255,.14);
+      background:transparent;
+      color:var(--muted);
     }
 
-    .section{
+    .hero-side{
+      display:grid;
+      gap:16px;
+      align-content:start;
+    }
+
+    .map-card{
       padding:20px;
     }
 
-    .section-head{
+    .map-title{
       display:flex;
       justify-content:space-between;
-      gap:10px;
-      align-items:baseline;
-      margin-bottom:14px;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:16px;
     }
 
-    .section-head h2{
+    .map-title h3,
+    .section-head h3{
       margin:0;
-      font-size:1.02rem;
+      font-size:1.05rem;
       letter-spacing:.08em;
       text-transform:uppercase;
     }
 
-    .section-head small{
-      color:var(--muted);
+    .map-title span,
+    .section-head span{
+      color:var(--muted-2);
+      font-size:.82rem;
     }
 
-    .forecast-list{
+    .flow{
       display:grid;
-      gap:10px;
-    }
-
-    .forecast-card{
-      display:grid;
-      grid-template-columns: 54px 1fr auto;
-      align-items:center;
       gap:12px;
+    }
+
+    .node{
+      display:grid;
+      grid-template-columns: 42px 1fr auto;
+      gap:12px;
+      align-items:center;
       padding:14px 15px;
       border-radius:18px;
-      background:rgba(255,255,255,.035);
-      border:1px solid rgba(255,255,255,.06);
+      border:1px solid rgba(166,209,255,.12);
+      background:rgba(7,14,26,.56);
     }
 
-    .forecast-card .day{
-      font-weight:700;
-      letter-spacing:.02em;
-    }
-
-    .forecast-card .desc{
-      color:var(--muted);
-      font-size:.9rem;
-      margin-top:4px;
-    }
-
-    .forecast-card .temps{
-      text-align:right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .forecast-card .temps strong{
-      display:block;
-      font-size:1rem;
-    }
-
-    .forecast-card .temps span{
-      color:var(--muted);
-      font-size:.88rem;
-    }
-
-    .hour-strip{
-      display:grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap:10px;
-    }
-
-    .hour-item{
-      padding:14px 10px;
-      border-radius:16px;
-      background:rgba(255,255,255,.03);
-      border:1px solid rgba(255,255,255,.06);
-      text-align:center;
-    }
-
-    .hour-item .time{
-      color:var(--muted);
-      font-size:.82rem;
-      margin-bottom:10px;
-    }
-
-    .hour-item .hicon{
-      font-size:1.4rem;
-      margin-bottom:8px;
-    }
-
-    .hour-item .htemp{
-      font-weight:700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .status{
-      padding:0 18px 18px;
-    }
-
-    .status-card{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      padding:16px 18px;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.06);
-      background:rgba(255,255,255,.035);
-      backdrop-filter: blur(12px);
-    }
-
-    .status-copy{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:0;
-    }
-
-    .status-badge{
-      flex:0 0 auto;
+    .node-icon{
       width:42px;
       height:42px;
       border-radius:14px;
       display:grid;
       place-items:center;
-      background:linear-gradient(135deg, rgba(108,240,255,.18), rgba(138,125,255,.18));
-      border:1px solid rgba(255,255,255,.08);
-      box-shadow:0 0 30px rgba(108,240,255,.08);
-      font-size:1.15rem;
+      font-weight:800;
+      color:#06111a;
+      background:linear-gradient(135deg, rgba(108,240,255,.95), rgba(139,124,255,.9));
+      box-shadow:0 10px 24px rgba(108,240,255,.12);
+      flex:none;
     }
 
-    .status-text{
-      min-width:0;
-    }
-
-    .status-text strong{
+    .node strong{
       display:block;
+      font-size:.98rem;
+      margin-bottom:3px;
+    }
+
+    .node small{
+      color:var(--muted);
+      line-height:1.45;
+      display:block;
+    }
+
+    .pill{
+      white-space:nowrap;
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:var(--accent);
+      border:1px solid rgba(108,240,255,.16);
+      background:rgba(108,240,255,.06);
+      border-radius:999px;
+      padding:8px 10px;
+    }
+
+    .pill.good{
+      color:var(--good);
+      border-color:rgba(83,240,177,.18);
+      background:rgba(83,240,177,.08);
+    }
+
+    .pill.warn{
+      color:var(--warn);
+      border-color:rgba(255,209,102,.18);
+      background:rgba(255,209,102,.08);
+    }
+
+    .pill.bad{
+      color:var(--bad);
+      border-color:rgba(255,107,139,.18);
+      background:rgba(255,107,139,.08);
+    }
+
+    .section{
+      padding:0 24px 24px;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:12px;
+      margin:0 0 14px;
+    }
+
+    .grid{
+      display:grid;
+      gap:16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .feature{
+      padding:20px;
+      min-height:186px;
+    }
+
+    .feature .icon{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      margin-bottom:14px;
+      background:rgba(108,240,255,.08);
+      border:1px solid rgba(108,240,255,.16);
+      color:var(--accent);
+      font-size:1rem;
+    }
+
+    .feature h4{
+      margin:0 0 8px;
+      font-size:1.02rem;
+    }
+
+    .feature p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:.95rem;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:16px;
+      padding:0 24px 24px;
+    }
+
+    .stat{
+      padding:18px 20px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:end;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.6rem;
+      letter-spacing:-.04em;
       margin-bottom:4px;
     }
 
-    .status-text p{
-      margin:0;
+    .stat span{
       color:var(--muted);
       font-size:.92rem;
-      line-height:1.45;
+      line-height:1.5;
     }
 
-    .action{
-      appearance:none;
-      border:none;
-      border-radius:999px;
-      padding:12px 16px;
-      color:var(--text);
-      background:linear-gradient(135deg, rgba(108,240,255,.22), rgba(138,125,255,.22));
-      border:1px solid rgba(255,255,255,.08);
-      cursor:pointer;
-      font-weight:700;
-      letter-spacing:.02em;
-      box-shadow: 0 10px 30px rgba(0,0,0,.22);
-      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    .signal{
+      min-width:116px;
+      text-align:right;
+      color:var(--accent);
+      font-size:.8rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
     }
 
-    .action:hover{transform:translateY(-1px); filter:brightness(1.08)}
-    .action:active{transform:translateY(0)}
-
-    .loading .metric,
-    .loading .forecast-card,
-    .loading .hour-item,
-    .loading .status-card,
-    .loading .hero,
-    .loading .section{
-      position:relative;
-      overflow:hidden;
-    }
-
-    .loading .shimmer::after,
-    .loading .metric::after,
-    .loading .forecast-card::after,
-    .loading .hour-item::after,
-    .loading .status-card::after,
-    .loading .hero::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      transform:translateX(-100%);
-      background:linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent);
-      animation: shimmer 1.4s infinite;
-    }
-
-    .loading .temp-value,
-    .loading .condition,
-    .loading .subtitle,
-    .loading .metric strong,
-    .loading .forecast-card .day,
-    .loading .forecast-card .desc,
-    .loading .forecast-card .temps strong,
-    .loading .forecast-card .temps span,
-    .loading .hour-item .time,
-    .loading .hour-item .htemp{
-      color:transparent !important;
-      background:linear-gradient(90deg, rgba(255,255,255,.1), rgba(255,255,255,.22), rgba(255,255,255,.1));
-      background-size:200% 100%;
-      animation: pulse 1.2s ease-in-out infinite;
-      border-radius:8px;
-    }
-
-    .loading .icon,
-    .loading .hicon,
-    .loading .status-badge{
-      color:transparent;
-      background:linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.2), rgba(255,255,255,.08));
-      background-size:200% 100%;
-      animation:pulse 1.2s ease-in-out infinite;
-    }
-
-    .error-state .status-card{
-      border-color: rgba(255,107,139,.24);
-      background: linear-gradient(135deg, rgba(52,16,26,.72), rgba(17,10,18,.72));
-    }
-
-    .error-state .status-badge{
-      background:rgba(255,107,139,.16);
-      box-shadow:0 0 30px rgba(255,107,139,.08);
-    }
-
-    .success-state .status-badge{
-      background:rgba(85,242,181,.16);
-    }
-
-    .hidden{display:none !important}
-
-    footer{
-      padding:0 28px 26px;
-      color:var(--muted);
+    .footerbar{
+      padding:0 24px 24px;
       display:flex;
       justify-content:space-between;
-      gap:16px;
+      gap:14px;
       flex-wrap:wrap;
-      border-top:1px solid rgba(255,255,255,.06);
-      margin-top:2px;
-      padding-top:18px;
+      align-items:center;
     }
 
-    footer a{
-      color:var(--accent);
-      text-decoration:none;
+    .meta{
+      color:var(--muted-2);
+      font-size:.86rem;
+      line-height:1.5;
     }
 
-    footer a:hover{text-decoration:underline}
-
-    @keyframes pulse{
-      0%{background-position: 100% 0}
-      100%{background-position: -100% 0}
+    .meta code{
+      color:var(--text);
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(166,209,255,.12);
+      border-radius:8px;
+      padding:2px 6px;
     }
 
-    @keyframes shimmer{
-      100%{transform:translateX(100%)}
+    .toast-area{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:50;
+      display:grid;
+      gap:10px;
+      width:min(360px, calc(100vw - 36px));
+      pointer-events:none;
     }
 
-    @media (max-width: 980px){
-      header,.content{grid-template-columns:1fr}
-      header{
-        display:grid;
+    .toast{
+      pointer-events:auto;
+      border:1px solid rgba(166,209,255,.18);
+      border-radius:18px;
+      background:rgba(8,14,25,.9);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      padding:14px 15px;
+      display:grid;
+      gap:6px;
+      animation: toast-in .28s ease both;
+    }
+
+    .toast strong{
+      font-size:.94rem;
+    }
+
+    .toast p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.5;
+      font-size:.88rem;
+    }
+
+    .toast.success{border-color:rgba(83,240,177,.24)}
+    .toast.success strong{color:var(--good)}
+    .toast.error{border-color:rgba(255,107,139,.24)}
+    .toast.error strong{color:var(--bad)}
+    .toast.warn{border-color:rgba(255,209,102,.24)}
+    .toast.warn strong{color:var(--warn)}
+
+    .status-bar{
+      height:4px;
+      width:100%;
+      border-radius:999px;
+      overflow:hidden;
+      background:rgba(255,255,255,.06);
+    }
+
+    .status-bar > span{
+      display:block;
+      width:0;
+      height:100%;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition:width .5s ease;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      z-index:60;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(108,240,255,.08), transparent 28%),
+        linear-gradient(180deg, rgba(3,6,12,.92), rgba(2,4,8,.96));
+      backdrop-filter: blur(10px);
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+
+    .overlay.hidden{
+      opacity:0;
+      visibility:hidden;
+    }
+
+    .loader{
+      width:min(420px, calc(100vw - 32px));
+      padding:24px;
+      border:1px solid rgba(166,209,255,.16);
+      border-radius:26px;
+      background:rgba(8,14,24,.74);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .loader .ring{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      border:3px solid rgba(108,240,255,.16);
+      border-top-color:var(--accent);
+      margin-bottom:16px;
+      animation:spin .9s linear infinite;
+    }
+
+    .loader h2{
+      margin:0 0 6px;
+      font-size:1.2rem;
+      letter-spacing:-.02em;
+    }
+
+    .loader p{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .loader .status-bar{margin-top:16px}
+
+    .diagnostic{
+      padding:20px;
+    }
+
+    .diag-list{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .diag-item{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(166,209,255,.12);
+      background:rgba(7,14,26,.56);
+    }
+
+    .diag-item span{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:.77rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .badge::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:currentColor;
+      box-shadow:0 0 12px currentColor;
+    }
+
+    .badge.good{color:var(--good);background:rgba(83,240,177,.08);border:1px solid rgba(83,240,177,.18)}
+    .badge.warn{color:var(--warn);background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.18)}
+    .badge.bad{color:var(--bad);background:rgba(255,107,139,.08);border:1px solid rgba(255,107,139,.18)}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes toast-in{
+      from{opacity:0;transform:translateY(10px) scale(.98)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+
+    @media (max-width: 1040px){
+      .hero,
+      .grid,
+      .stats{
+        grid-template-columns:1fr 1fr;
       }
-      .header-meta{
-        align-items:flex-start;
-        text-align:left;
-      }
-      .pill-row{justify-content:flex-start}
-      .content{grid-template-columns:1fr}
-      .hero{min-height:auto}
     }
 
-    @media (max-width: 720px){
-      .app{width:min(100% - 18px, var(--max)); padding:10px 0 22px}
-      header,.content,.status,footer{padding-left:16px; padding-right:16px}
-      .hero,.section{padding:18px}
-      .metrics{grid-template-columns:1fr}
-      .hour-strip{grid-template-columns:repeat(2, minmax(0,1fr))}
-      .forecast-card{grid-template-columns:46px 1fr; grid-template-areas:"icon body" "icon temps"}
-      .forecast-card .forecast-icon{grid-area:icon}
-      .forecast-card .forecast-body{grid-area:body}
-      .forecast-card .temps{grid-area:temps; text-align:left}
-      footer{flex-direction:column}
-      .status-card{flex-direction:column; align-items:flex-start}
-      .status-card .action{width:100%}
+    @media (max-width: 760px){
+      .app{width:min(var(--max), calc(100% - 18px)); padding:12px 0 22px}
+      .shell{border-radius:28px}
+      header,
+      .hero,
+      .section,
+      .stats,
+      .footerbar{padding-left:16px; padding-right:16px}
+      .hero{grid-template-columns:1fr}
+      .grid,
+      .stats{grid-template-columns:1fr}
+      .hero-copy{padding:22px}
+      .hero-copy h2{max-width:none}
+      .node{grid-template-columns: 42px 1fr; grid-template-areas:"icon body" "pill pill"}
+      .node-icon{grid-area:icon}
+      .node > div{grid-area:body}
+      .node .pill{grid-area:pill; justify-self:start}
+      .chip-row{justify-content:flex-start}
+      .cta-row{gap:10px}
+      .btn{width:100%; justify-content:center}
+      .footerbar{align-items:flex-start}
+      .signal{text-align:left; min-width:0}
     }
   </style>
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="overlay" id="overlay" aria-live="polite">
+    <div class="loader panel">
+      <div class="ring" aria-hidden="true"></div>
+      <h2>Inicializando o mapa de arquitetura</h2>
+      <p>Carregando a leitura rápida da sua stack em uma interface estática, responsiva e pronta para GitHub Pages.</p>
+      <div class="status-bar" aria-hidden="true"><span id="loadBar"></span></div>
+    </div>
+  </div>
+
   <main class="app">
-    <section class="shell" aria-label="Previsão do tempo para Bento Gonçalves">
+    <div class="shell">
       <header>
         <div class="brand">
-          <div class="eyebrow">Weather Terminal</div>
+          <div class="logo">GA</div>
           <div>
-            <h1>Previsão do tempo para Bento Gonçalves</h1>
-            <p class="subtitle" id="subtitle">Painel em tempo real com condição atual, próximos dias e leitura rápida do clima na Serra Gaúcha.</p>
+            <h1>gerar-uma-p-gina</h1>
+            <p>Arquitetura resumida em uma página estática, com leitura visual rápida.</p>
           </div>
         </div>
-        <div class="header-meta">
-          <div class="pill-row">
-            <div class="pill"><span class="dot"></span><span id="statusText">Carregando dados</span></div>
-            <div class="pill">Fonte: Open-Meteo</div>
-          </div>
-          <div class="pill-row" style="margin-top:2px">
-            <div class="pill" id="updatedPill">Atualizando agora</div>
-          </div>
+        <div class="chip-row" aria-label="Resumo do stack">
+          <span class="chip"><strong>Frontend</strong> HTML, CSS, JS</span>
+          <span class="chip"><strong>Deploy</strong> GitHub Pages</span>
+          <span class="chip"><strong>Dados</strong> Supabase opcional</span>
         </div>
       </header>
 
-      <div class="content" id="content">
-        <section class="panel hero" id="heroPanel">
-          <div class="hero-top">
-            <div class="location">
-              <strong id="cityLabel">Bento Gonçalves, RS</strong>
-              <span id="locationDetail">Latitude -29.1667 · Longitude -51.5167</span>
-            </div>
-            <div class="weather-visual">
-              <div class="icon" id="weatherIcon">⏳</div>
-              <div class="condition" id="conditionText">Buscando previsão</div>
-            </div>
-          </div>
-
+      <section class="hero">
+        <article class="panel hero-copy">
           <div>
-            <div class="temperature">
-              <div class="temp-value" id="tempValue">--</div>
-              <div class="temp-unit">°C</div>
-            </div>
-            <div class="feels" id="feelsLike">Sensação térmica: --</div>
+            <div class="eyebrow">Tech-noir / architecture brief</div>
+            <h2>Uma explicação rápida da sua arquitetura.</h2>
+            <p>
+              A página organiza a stack em camadas simples: interface estática no navegador, dados externos só quando
+              necessários, e publicação sem backend local. O resultado é leve, direto e fácil de publicar.
+            </p>
           </div>
 
-          <div class="metrics">
-            <div class="metric"><label>Umidade</label><strong id="humidityValue">--</strong></div>
-            <div class="metric"><label>Vento</label><strong id="windValue">--</strong></div>
-            <div class="metric"><label>Precipitação</label><strong id="rainValue">--</strong></div>
-            <div class="metric"><label>Pressão / visibilidade</label><strong id="pressureValue">--</strong></div>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="copySummary">Copiar resumo</button>
+            <button class="btn btn-secondary" id="runDiagnostics">Executar diagnóstico</button>
+            <button class="btn btn-ghost" id="toggleMotion" aria-pressed="true">Animação: ativa</button>
           </div>
-        </section>
+        </article>
 
-        <div class="side">
-          <section class="panel section">
-            <div class="section-head">
-              <h2>Próximos 6 dias</h2>
-              <small id="dailyRange">Atualizado para o período</small>
+        <aside class="hero-side">
+          <div class="panel map-card">
+            <div class="map-title">
+              <div>
+                <h3>Fluxo principal</h3>
+                <span>Da abertura à entrega final</span>
+              </div>
+              <span class="pill">Static-first</span>
             </div>
-            <div class="forecast-list" id="forecastList"></div>
-          </section>
+            <div class="flow">
+              <div class="node">
+                <div class="node-icon">1</div>
+                <div>
+                  <strong>Browser</strong>
+                  <small>Renderiza a interface diretamente em um único `index.html`.</small>
+                </div>
+                <span class="pill">UI</span>
+              </div>
+              <div class="node">
+                <div class="node-icon">2</div>
+                <div>
+                  <strong>Logic Layer</strong>
+                  <small>JavaScript controla estados, feedback visual e microinterações.</small>
+                </div>
+                <span class="pill">JS</span>
+              </div>
+              <div class="node">
+                <div class="node-icon">3</div>
+                <div>
+                  <strong>Supabase</strong>
+                  <small>Entra apenas se houver persistência ou dados externos a salvar.</small>
+                </div>
+                <span class="pill">Optional</span>
+              </div>
+              <div class="node">
+                <div class="node-icon">4</div>
+                <div>
+                  <strong>GitHub Pages</strong>
+                  <small>Hospedagem estática sem backend local ou banco SQLite.</small>
+                </div>
+                <span class="pill">Deploy</span>
+              </div>
+            </div>
+          </div>
 
-          <section class="panel section">
-            <div class="section-head">
-              <h2>Próximas 12 horas</h2>
-              <small>Leitura rápida</small>
+          <div class="panel diagnostic" id="diagnosticPanel">
+            <div class="map-title">
+              <div>
+                <h3>Estado do sistema</h3>
+                <span>Feedback visual em tempo real</span>
+              </div>
+              <span class="pill" id="systemStateLabel">Pronto</span>
             </div>
-            <div class="hour-strip" id="hourStrip"></div>
-          </section>
+            <div id="diagnosticBody">
+              <div class="diag-list" id="diagList"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h3>Blocos da arquitetura</h3>
+            <span>O que cada camada faz no conjunto</span>
+          </div>
+          <span class="pill">Responsive</span>
         </div>
-      </div>
 
-      <div class="status" id="statusArea">
-        <div class="status-card" id="statusCard">
-          <div class="status-copy">
-            <div class="status-badge" id="statusBadge">⏳</div>
-            <div class="status-text">
-              <strong id="statusTitle">Inicializando painel</strong>
-              <p id="statusMessage">Carregando a previsão e montando o estado visual da interface.</p>
-            </div>
-          </div>
-          <button class="action" id="retryButton" type="button">Atualizar</button>
+        <div class="grid">
+          <article class="panel feature">
+            <div class="icon">◫</div>
+            <h4>Interface enxuta</h4>
+            <p>Uma só página, sem roteamento complexo, para explicar o sistema com leitura rápida e foco total na mensagem.</p>
+          </article>
+          <article class="panel feature">
+            <div class="icon">◈</div>
+            <h4>Estados claros</h4>
+            <p>Carregamento, sucesso, aviso e erro aparecem com contraste suficiente para diagnosticar qualquer falha visualmente.</p>
+          </article>
+          <article class="panel feature">
+            <div class="icon">⟡</div>
+            <h4>Persistência opcional</h4>
+            <p>Se precisar salvar dados, a integração deve ir ao Supabase via SDK ESM, sem expor segredos no frontend.</p>
+          </article>
+          <article class="panel feature">
+            <div class="icon">⌁</div>
+            <h4>Deploy estático</h4>
+            <p>O app nasce pronto para GitHub Pages, mantendo custo baixo e implantação simples sem servidor local.</p>
+          </article>
         </div>
-      </div>
+      </section>
 
-      <footer>
-        <div>Dados públicos via <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div>
-        <div>Interface estática em HTML, CSS e JavaScript puro</div>
-      </footer>
-    </section>
+      <section class="stats">
+        <article class="panel stat">
+          <div>
+            <strong>1 arquivo</strong>
+            <span>Estrutura principal concentrada em `index.html`.</span>
+          </div>
+          <div class="signal">Self-contained</div>
+        </article>
+        <article class="panel stat">
+          <div>
+            <strong>0 backend</strong>
+            <span>Sem Node, Flask, FastAPI, Express ou SQLite.</span>
+          </div>
+          <div class="signal">Static only</div>
+        </article>
+        <article class="panel stat">
+          <div>
+            <strong>100%</strong>
+            <span>Visual dark tech-noir com glassmorphism responsivo.</span>
+          </div>
+          <div class="signal">Noir UI</div>
+        </article>
+      </section>
+
+      <div class="footerbar">
+        <div class="meta">
+          Pronto para publicar em <code>GitHub Pages</code> como uma página estática simples e rápida.
+        </div>
+        <button class="btn btn-ghost" id="forceError">Mostrar estado de erro</button>
+      </div>
+    </div>
   </main>
 
-  <script>
-    (() => {
-      const CITY = {
-        name: "Bento Gonçalves",
-        state: "RS",
-        latitude: -29.1667,
-        longitude: -51.5167
-      };
+  <div class="toast-area" id="toastArea" aria-live="polite" aria-atomic="true"></div>
 
-      const els = {
-        subtitle: document.getElementById("subtitle"),
-        statusText: document.getElementById("statusText"),
-        updatedPill: document.getElementById("updatedPill"),
-        cityLabel: document.getElementById("cityLabel"),
-        locationDetail: document.getElementById("locationDetail"),
-        weatherIcon: document.getElementById("weatherIcon"),
-        conditionText: document.getElementById("conditionText"),
-        tempValue: document.getElementById("tempValue"),
-        feelsLike: document.getElementById("feelsLike"),
-        humidityValue: document.getElementById("humidityValue"),
-        windValue: document.getElementById("windValue"),
-        rainValue: document.getElementById("rainValue"),
-        pressureValue: document.getElementById("pressureValue"),
-        forecastList: document.getElementById("forecastList"),
-        hourStrip: document.getElementById("hourStrip"),
-        statusCard: document.getElementById("statusCard"),
-        statusBadge: document.getElementById("statusBadge"),
-        statusTitle: document.getElementById("statusTitle"),
-        statusMessage: document.getElementById("statusMessage"),
-        retryButton: document.getElementById("retryButton"),
-        dailyRange: document.getElementById("dailyRange"),
-        content: document.getElementById("content"),
-        heroPanel: document.getElementById("heroPanel")
-      };
+  <script>
+    (function () {
+      const overlay = document.getElementById('overlay');
+      const loadBar = document.getElementById('loadBar');
+      const toastArea = document.getElementById('toastArea');
+      const copySummaryBtn = document.getElementById('copySummary');
+      const runDiagnosticsBtn = document.getElementById('runDiagnostics');
+      const toggleMotionBtn = document.getElementById('toggleMotion');
+      const forceErrorBtn = document.getElementById('forceError');
+      const diagList = document.getElementById('diagList');
+      const diagnosticPanel = document.getElementById('diagnosticPanel');
+      const systemStateLabel = document.getElementById('systemStateLabel');
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+
+      const summary = 'Arquitetura estática em HTML, CSS e JavaScript, com visual tech-noir, estados de feedback claros e deploy no GitHub Pages. Se houver persistência, a integração deve ser feita com Supabase via SDK ESM, sem backend local.';
 
       const state = {
+        motion: true,
         loading: true,
-        lastUpdated: null,
-        requestId: 0,
-        data: null
       };
 
-      const weatherMap = {
-        0: { icon: "☀️", label: "Céu limpo" },
-        1: { icon: "🌤️", label: "Predominantemente limpo" },
-        2: { icon: "⛅", label: "Parcialmente nublado" },
-        3: { icon: "☁️", label: "Nublado" },
-        45: { icon: "🌫️", label: "Neblina" },
-        48: { icon: "🌫️", label: "Neblina com gelo" },
-        51: { icon: "🌦️", label: "Garoa fraca" },
-        53: { icon: "🌦️", label: "Garoa moderada" },
-        55: { icon: "🌧️", label: "Garoa intensa" },
-        56: { icon: "🌧️", label: "Garoa congelante fraca" },
-        57: { icon: "🌧️", label: "Garoa congelante intensa" },
-        61: { icon: "🌦️", label: "Chuva fraca" },
-        63: { icon: "🌧️", label: "Chuva moderada" },
-        65: { icon: "🌧️", label: "Chuva forte" },
-        66: { icon: "🌧️", label: "Chuva congelante fraca" },
-        67: { icon: "🌧️", label: "Chuva congelante forte" },
-        71: { icon: "🌨️", label: "Neve fraca" },
-        73: { icon: "🌨️", label: "Neve moderada" },
-        75: { icon: "❄️", label: "Neve forte" },
-        77: { icon: "🌨️", label: "Grãos de neve" },
-        80: { icon: "🌦️", label: "Pancadas fracas" },
-        81: { icon: "🌧️", label: "Pancadas moderadas" },
-        82: { icon: "⛈️", label: "Pancadas fortes" },
-        85: { icon: "🌨️", label: "Pancadas de neve fraca" },
-        86: { icon: "❄️", label: "Pancadas de neve forte" },
-        95: { icon: "⛈️", label: "Trovoadas" },
-        96: { icon: "⛈️", label: "Trovoadas com granizo fraco" },
-        99: { icon: "⛈️", label: "Trovoadas com granizo forte" }
-      };
+      const checks = [
+        {
+          label: 'Renderização estática',
+          detail: 'index.html único e pronto para publicação',
+          check: () => true,
+        },
+        {
+          label: 'Clipboard',
+          detail: 'copia o resumo quando o navegador permite',
+          check: () => Boolean(navigator.clipboard && navigator.clipboard.writeText),
+        },
+        {
+          label: 'Animações',
+          detail: 'efeitos leves e desativáveis',
+          check: () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches === false,
+        },
+      ];
 
-      function fmtDate(value, options) {
-        return new Intl.DateTimeFormat("pt-BR", options).format(new Date(value));
+      function toast(type, title, message) {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.innerHTML = `<strong>${title}</strong><p>${message}</p>`;
+        toastArea.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px) scale(.98)';
+          el.style.transition = 'opacity .22s ease, transform .22s ease';
+        }, 2800);
+        setTimeout(() => el.remove(), 3200);
       }
 
-      function fmtTime(value) {
-        return new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }).format(new Date(value));
-      }
+      function renderDiagnostics(forceBad) {
+        diagList.innerHTML = '';
+        const results = checks.map((item) => {
+          const pass = forceBad ? item.label !== 'Clipboard' : item.check();
+          return { ...item, pass };
+        });
 
-      function fmtWeekday(value) {
-        return new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "2-digit", month: "short" }).format(new Date(value));
-      }
+        const hasError = results.some((item) => !item.pass);
+        const hasWarning = !hasError && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function formatNumber(value, digits = 0) {
-        if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
-        return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value);
-      }
+        systemStateLabel.textContent = hasError ? 'Erro' : hasWarning ? 'Aviso' : 'Pronto';
+        systemStateLabel.className = `pill ${hasError ? 'bad' : hasWarning ? 'warn' : 'good'}`;
 
-      function weatherInfo(code) {
-        return weatherMap[code] || { icon: "🌡️", label: "Condição variável" };
-      }
+        diagnosticPanel.style.borderColor = hasError
+          ? 'rgba(255,107,139,.28)'
+          : hasWarning
+            ? 'rgba(255,209,102,.24)'
+            : 'rgba(83,240,177,.2)';
 
-      function setLoading(on) {
-        state.loading = on;
-        els.content.classList.toggle("loading", on);
-        els.statusCard.parentElement.classList.toggle("loading", on);
-        els.retryButton.disabled = on;
-        if (on) {
-          els.statusText.textContent = "Carregando dados";
-          els.statusBadge.textContent = "⏳";
-          els.statusTitle.textContent = "Buscando previsão";
-          els.statusMessage.textContent = "Consultando a API pública e preparando o painel.";
-          els.updatedPill.textContent = "Atualizando agora";
+        results.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'diag-item';
+          row.innerHTML = `
+            <div>
+              <strong>${item.label}</strong>
+              <span>${item.detail}</span>
+            </div>
+            <div class="badge ${item.pass ? 'good' : 'bad'}">${item.pass ? 'OK' : 'Falha'}</div>
+          `;
+          diagList.appendChild(row);
+        });
+
+        if (hasError) {
+          toast('error', 'Diagnóstico com erro', 'Um recurso essencial não respondeu como esperado.');
+        } else if (hasWarning) {
+          toast('warn', 'Diagnóstico com aviso', 'A interface pode reduzir animações conforme a preferência do sistema.');
+        } else {
+          toast('success', 'Diagnóstico pronto', 'Tudo está consistente para publicação estática.');
         }
       }
 
-      function setError(message) {
-        els.statusCard.parentElement.classList.add("error-state");
-        els.statusCard.parentElement.classList.remove("success-state");
-        els.statusBadge.textContent = "!";
-        els.statusTitle.textContent = "Falha ao carregar a previsão";
-        els.statusMessage.textContent = message;
-        els.statusText.textContent = "Erro de conexão";
-        els.updatedPill.textContent = "Falha na atualização";
-        els.heroPanel.style.outline = "1px solid rgba(255,107,139,.12)";
-      }
-
-      function setSuccess(summary) {
-        els.statusCard.parentElement.classList.remove("error-state");
-        els.statusCard.parentElement.classList.add("success-state");
-        els.statusBadge.textContent = "✓";
-        els.statusTitle.textContent = "Previsão carregada com sucesso";
-        els.statusMessage.textContent = summary;
-        els.statusText.textContent = "Dados atualizados";
-        els.heroPanel.style.outline = "none";
-      }
-
-      function render(data) {
-        const current = data.current;
-        const daily = data.daily;
-        const hourly = data.hourly;
-        const info = weatherInfo(current.weather_code);
-        const dayMode = current.is_day === 1;
-        const summary = `${info.label} em Bento Gonçalves, com temperatura atual de ${formatNumber(current.temperature_2m, 1)}°C.`;
-
-        els.cityLabel.textContent = `${CITY.name}, ${CITY.state}`;
-        els.locationDetail.textContent = `Lat ${CITY.latitude.toFixed(4)} · Lon ${CITY.longitude.toFixed(4)} · ${data.timezone}`;
-        els.weatherIcon.textContent = info.icon;
-        els.conditionText.textContent = dayMode ? `${info.label} durante o dia` : `${info.label} durante a noite`;
-        els.tempValue.textContent = formatNumber(current.temperature_2m, 1);
-        els.feelsLike.textContent = `Sensação térmica: ${formatNumber(current.apparent_temperature, 1)}°C`;
-        els.humidityValue.textContent = `${formatNumber(current.relative_humidity_2m, 0)}%`;
-        els.windValue.textContent = `${formatNumber(current.wind_speed_10m, 0)} km/h · ${formatNumber(current.wind_direction_10m, 0)}°`;
-        els.rainValue.textContent = `${formatNumber(current.precipitation, 1)} mm agora`;
-        els.pressureValue.textContent = `${formatNumber(current.pressure_msl, 0)} hPa`;
-        els.updatedPill.textContent = `Atualizado às ${fmtTime(current.time)}`;
-        els.dailyRange.textContent = `Próximos ${Math.max(0, daily.time.length - 1)} dias`;
-
-        els.subtitle.textContent = `Clima atual e tendência dos próximos dias com foco em Bento Gonçalves, atualizados em ${fmtDate(current.time, { day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit" })}.`;
-
-        const forecastItems = daily.time.slice(1, 7).map((time, index) => {
-          const code = daily.weather_code[index + 1];
-          const meta = weatherInfo(code);
-          const high = daily.temperature_2m_max[index + 1];
-          const low = daily.temperature_2m_min[index + 1];
-          const rain = daily.precipitation_probability_max?.[index + 1];
-          return `
-            <article class="forecast-card">
-              <div class="forecast-icon icon" aria-hidden="true">${meta.icon}</div>
-              <div class="forecast-body">
-                <div class="day">${fmtWeekday(time)}</div>
-                <div class="desc">${meta.label}${rain != null ? ` · ${formatNumber(rain, 0)}% chuva` : ""}</div>
-              </div>
-              <div class="temps">
-                <strong>${formatNumber(high, 0)}° / ${formatNumber(low, 0)}°</strong>
-                <span>${daily.wind_speed_10m_max ? `${formatNumber(daily.wind_speed_10m_max[index + 1], 0)} km/h vento` : "vento estável"}</span>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        els.forecastList.innerHTML = forecastItems;
-
-        const currentTime = new Date(current.time).getTime();
-        const hourlyTimes = hourly.time
-          .map((time, index) => ({ time, index }))
-          .filter(item => new Date(item.time).getTime() >= currentTime)
-          .slice(0, 6);
-
-        els.hourStrip.innerHTML = hourlyTimes.map(({ time, index }) => {
-          const meta = weatherInfo(hourly.weather_code[index]);
-          return `
-            <article class="hour-item">
-              <div class="time">${fmtTime(time)}</div>
-              <div class="hicon" aria-hidden="true">${meta.icon}</div>
-              <div class="htemp">${formatNumber(hourly.temperature_2m[index], 0)}°</div>
-            </article>
-          `;
-        }).join("");
-
-        setSuccess(summary);
-        state.lastUpdated = new Date();
-      }
-
-      async function loadWeather() {
-        const requestId = ++state.requestId;
-        setLoading(true);
-
-        const url = new URL("https://api.open-meteo.com/v1/forecast");
-        url.searchParams.set("latitude", CITY.latitude);
-        url.searchParams.set("longitude", CITY.longitude);
-        url.searchParams.set("current", [
-          "temperature_2m",
-          "relative_humidity_2m",
-          "apparent_temperature",
-          "precipitation",
-          "weather_code",
-          "wind_speed_10m",
-          "wind_direction_10m",
-          "pressure_msl",
-          "is_day"
-        ].join(","));
-        url.searchParams.set("hourly", ["temperature_2m", "weather_code"].join(","));
-        url.searchParams.set("daily", [
-          "weather_code",
-          "temperature_2m_max",
-          "temperature_2m_min",
-          "precipitation_probability_max",
-          "wind_speed_10m_max",
-          "sunrise",
-          "sunset"
-        ].join(","));
-        url.searchParams.set("forecast_days", "7");
-        url.searchParams.set("timezone", "America/Sao_Paulo");
-        url.searchParams.set("temperature_unit", "celsius");
-        url.searchParams.set("windspeed_unit", "kmh");
-        url.searchParams.set("precipitation_unit", "mm");
-
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 15000);
-
+      async function copyToClipboard() {
         try {
-          const response = await fetch(url.toString(), {
-            signal: controller.signal,
-            headers: { "Accept": "application/json" }
-          });
-
-          if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(`API indisponível (${response.status}). ${errorText.slice(0, 160)}`);
-          }
-
-          const data = await response.json();
-          if (requestId !== state.requestId) return;
-
-          if (!data.current || !data.daily || !data.hourly) {
-            throw new Error("Resposta incompleta da API de clima.");
-          }
-
-          render(data);
+          await navigator.clipboard.writeText(summary);
+          toast('success', 'Resumo copiado', 'O texto curto da arquitetura foi enviado para a área de transferência.');
         } catch (error) {
-          if (requestId !== state.requestId) return;
-          const isAbort = error.name === "AbortError";
-          const message = isAbort
-            ? "A consulta expirou. Tente novamente em alguns segundos."
-            : "Não foi possível carregar os dados agora. Verifique a conexão e tente novamente.";
-          setError(message);
-          els.subtitle.textContent = "O painel está offline no momento. Use o botão de atualização para tentar novamente.";
-          els.weatherIcon.textContent = "⚠️";
-          els.conditionText.textContent = "Dados indisponíveis";
-          els.tempValue.textContent = "--";
-          els.feelsLike.textContent = "Sensação térmica: --";
-          els.humidityValue.textContent = "--";
-          els.windValue.textContent = "--";
-          els.rainValue.textContent = "--";
-          els.pressureValue.textContent = "--";
-          els.forecastList.innerHTML = "";
-          els.hourStrip.innerHTML = "";
-        } finally {
-          clearTimeout(timeout);
-          if (requestId === state.requestId) setLoading(false);
+          toast('error', 'Falha ao copiar', 'O navegador bloqueou a área de transferência neste contexto.');
         }
       }
 
-      function setupParticles() {
-        const canvas = document.getElementById("particles");
-        const ctx = canvas.getContext("2d");
-        const particles = [];
-        const count = 72;
+      function setMotion(enabled) {
+        state.motion = enabled;
+        toggleMotionBtn.textContent = enabled ? 'Animação: ativa' : 'Animação: pausada';
+        toggleMotionBtn.setAttribute('aria-pressed', String(enabled));
+        canvas.style.display = enabled ? 'block' : 'none';
+        if (!enabled) {
+          stopParticles();
+        } else {
+          startParticles();
+        }
+      }
 
-        function resize() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.floor(window.innerWidth * dpr);
-          canvas.height = Math.floor(window.innerHeight * dpr);
-          canvas.style.width = window.innerWidth + "px";
-          canvas.style.height = window.innerHeight + "px";
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      copySummaryBtn.addEventListener('click', copyToClipboard);
+      runDiagnosticsBtn.addEventListener('click', () => renderDiagnostics(false));
+      forceErrorBtn.addEventListener('click', () => renderDiagnostics(true));
+      toggleMotionBtn.addEventListener('click', () => setMotion(!state.motion));
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let animationFrame = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = Math.floor(window.innerWidth * (window.devicePixelRatio || 1));
+        height = canvas.height = Math.floor(window.innerHeight * (window.devicePixelRatio || 1));
+        dpr = window.devicePixelRatio || 1;
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        particles = Array.from({ length: Math.min(85, Math.floor(window.innerWidth / 14)) }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.8 + Math.random() * 2.1,
+          vx: (-0.2 + Math.random() * 0.4) * dpr,
+          vy: (0.15 + Math.random() * 0.5) * dpr,
+          alpha: 0.2 + Math.random() * 0.65,
+        }));
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+          if (p.y > height + 20) p.y = -20;
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(108,240,255,${p.alpha})`;
+          ctx.arc(p.x, p.y, p.r * dpr, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        function seed() {
-          particles.length = 0;
-          for (let i = 0; i < count; i++) {
-            particles.push({
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-              r: 0.8 + Math.random() * 1.8,
-              vx: -0.08 + Math.random() * 0.16,
-              vy: 0.04 + Math.random() * 0.22,
-              hue: Math.random() > 0.5 ? "108,240,255" : "138,125,255",
-              alpha: 0.08 + Math.random() * 0.16
-            });
-          }
+        if (state.motion) {
+          animationFrame = window.requestAnimationFrame(frame);
         }
+      }
 
-        function draw() {
-          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-          for (const p of particles) {
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < -20) p.x = window.innerWidth + 20;
-            if (p.x > window.innerWidth + 20) p.x = -20;
-            if (p.y > window.innerHeight + 20) p.y = -20;
-            ctx.beginPath();
-            ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = `rgba(${p.hue}, ${p.alpha})`;
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          requestAnimationFrame(draw);
+      function startParticles() {
+        cancelAnimationFrame(animationFrame);
+        if (state.motion) {
+          animationFrame = window.requestAnimationFrame(frame);
         }
+      }
 
+      function stopParticles() {
+        cancelAnimationFrame(animationFrame);
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      window.addEventListener('resize', () => {
         resize();
-        seed();
-        draw();
-        window.addEventListener("resize", () => {
-          resize();
-          seed();
-        }, { passive: true });
-      }
+        if (state.motion) {
+          startParticles();
+        }
+      });
 
-      els.retryButton.addEventListener("click", loadWeather);
-      setupParticles();
-      loadWeather();
+      window.addEventListener('error', () => {
+        toast('error', 'Erro de runtime', 'Algo inesperado aconteceu na renderização da interface.');
+      });
+
+      window.addEventListener('unhandledrejection', () => {
+        toast('error', 'Erro assíncrono', 'Uma operação assíncrona falhou durante a execução.');
+      });
+
+      resize();
+      renderDiagnostics(false);
+      setMotion(true);
+      loadBar.style.width = '100%';
+
+      window.setTimeout(() => {
+        overlay.classList.add('hidden');
+        state.loading = false;
+        toast('success', 'Página pronta', 'A leitura da arquitetura foi carregada com sucesso.');
+      }, 1100);
     })();
   </script>
 </body>

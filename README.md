@@ -1,6 +1,6 @@
 # gerar-uma-p-gina
 
-Gerar uma página HTML que mostre a previsão do tempo para Bento Gonçalves.
+Gerar uma página HTML que explique rapidamente minha arquitetura.
 
 ## Stack
 
